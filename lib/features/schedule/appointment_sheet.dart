@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../app/session.dart';
 import '../../core/formatters.dart' as f;
 import '../../core/widgets/common.dart';
 import '../../shared/models/models.dart';
 import '../patients/patient_picker.dart';
+import 'labels_page.dart';
+import 'labels_repository.dart';
 import 'schedule_repository.dart';
 
 /// Criar / editar agendamento (UC.4). Devolve true se algo mudou.
@@ -33,11 +36,28 @@ class _AppointmentSheetState extends State<AppointmentSheet> {
   late DateTime _start = widget.appointment?.startsAt ?? _defaultStart();
   late int _duration = widget.appointment?.durationMinutes ?? widget.company.slotMinutes;
   late AppointmentStatus _status = widget.appointment?.status ?? AppointmentStatus.scheduled;
-  late String? _label = widget.appointment?.label ?? 'Consulta';
+  late String? _label = widget.appointment?.label;
+  List<String> _labels = const [];
   late final _notes = TextEditingController(text: widget.appointment?.notes);
   bool _saving = false;
 
   bool get _isNew => widget.appointment == null;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLabels(first: true);
+  }
+
+  /// Etiquetas da empresa. No agendamento novo, já marca a primeira.
+  Future<void> _loadLabels({bool first = false}) async {
+    final names = await LabelsRepository().names(widget.company.id);
+    if (!mounted) return;
+    setState(() {
+      _labels = names;
+      if (first && _isNew && _label == null && names.isNotEmpty) _label = names.first;
+    });
+  }
 
   DateTime _defaultStart() {
     if (widget.initialStart == null) {
@@ -160,9 +180,21 @@ class _AppointmentSheetState extends State<AppointmentSheet> {
           ],
           onChanged: (v) => setState(() => _duration = v ?? _duration),
         ),
-        const Text('Etiqueta'),
+        Row(children: [
+          const Expanded(child: Text('Etiqueta')),
+          if (SessionScope.of(context).isManager)
+            TextButton.icon(
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: const Text('Gerenciar'),
+              onPressed: () async {
+                await Navigator.push(context, MaterialPageRoute(builder: (_) => const LabelsPage()));
+                _loadLabels();
+              },
+            ),
+        ]),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final l in {...appointmentLabels, ?_label})
+          // A etiqueta já gravada aparece mesmo se tiver sido excluída da lista.
+          for (final l in {..._labels, ?_label})
             ChoiceChip(
               label: Text(l),
               selected: _label == l,
