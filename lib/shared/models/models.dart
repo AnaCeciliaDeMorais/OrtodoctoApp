@@ -595,11 +595,11 @@ class Question {
   final String? answer;
   final DateTime? answeredAt;
 
-  /// Quando a clínica finalizou a dúvida (null = conversa aberta).
+  /// Quando a empresa finalizou a dúvida (null = conversa aberta).
   final DateTime? closedAt;
   final DateTime? lastMessageAt;
 
-  /// Quem escreveu por último: true = clínica, false = paciente.
+  /// Quem escreveu por último: true = empresa, false = paciente.
   final bool? lastFromClinic;
   final String? patientName;
   final String? companyName;
@@ -625,7 +625,7 @@ class Question {
   bool get answered => answer != null && answer!.trim().isNotEmpty;
   bool get closed => closedAt != null;
 
-  /// A última mensagem é da clínica (o paciente já tem resposta).
+  /// A última mensagem é da empresa (o paciente já tem resposta).
   bool get waitingPatient => lastFromClinic ?? answered;
 
   /// Data da última mensagem, para ordenar a lista.

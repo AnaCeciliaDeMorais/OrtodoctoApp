@@ -61,16 +61,16 @@ class QuestionsRepository {
   if (q.waitingPatient) {
     return manager
         ? (label: 'Respondida', color: Colors.green.shade700, icon: Icons.mark_chat_read_outlined)
-        : (label: 'Clínica respondeu', color: Colors.green.shade700, icon: Icons.mark_chat_unread_outlined);
+        : (label: 'Empresa respondeu', color: Colors.green.shade700, icon: Icons.mark_chat_unread_outlined);
   }
   return manager
       ? (label: 'Aguardando resposta', color: Colors.orange.shade800, icon: Icons.schedule)
-      : (label: 'Aguardando a clínica', color: Colors.orange.shade800, icon: Icons.schedule);
+      : (label: 'Aguardando a empresa', color: Colors.orange.shade800, icon: Icons.schedule);
 }
 
 enum _Filter { open, waiting, closed, all }
 
-/// Dúvidas (RF.16): o paciente pergunta e a conversa continua até a clínica
+/// Dúvidas (RF.16): o paciente pergunta e a conversa continua até a empresa
 /// finalizar. Tocar numa dúvida abre a conversa.
 class QuestionsPage extends StatefulWidget {
   const QuestionsPage({super.key});
@@ -94,7 +94,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
           controller: controller,
           maxLines: 5,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Escreva a sua pergunta para a clínica'),
+          decoration: const InputDecoration(hintText: 'Escreva a sua pergunta para a empresa'),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar')),
@@ -169,7 +169,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
                         icon: Icons.forum_outlined,
                         message: manager
                             ? (_filter == _Filter.closed ? 'Nenhuma dúvida finalizada.' : 'Nenhuma dúvida aqui.')
-                            : 'Envie sua dúvida e a clínica responde aqui.',
+                            : 'Envie sua dúvida e a empresa responde aqui.',
                       ),
                     ]);
                   }
@@ -235,8 +235,8 @@ class _QuestionCard extends StatelessWidget {
   }
 }
 
-/// Conversa de uma dúvida: mensagens do paciente e da clínica, campo para
-/// responder e, para a clínica, finalizar ou reabrir.
+/// Conversa de uma dúvida: mensagens do paciente e da empresa, campo para
+/// responder e, para a empresa, finalizar ou reabrir.
 class QuestionChatPage extends StatefulWidget {
   const QuestionChatPage({super.key, required this.question});
   final Question question;
@@ -384,12 +384,12 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
           text: m.body,
           time: m.createdAt,
           author: m.fromClinic
-              ? (manager ? (m.authorName ?? 'Clínica') : 'Clínica')
+              ? (manager ? (m.authorName ?? 'Empresa') : 'Empresa')
               : (manager ? (_q.patientName ?? 'Paciente') : 'Você'),
           mine: m.fromClinic == manager,
         ),
       if (!_q.closed && !_q.waitingPatient && !manager)
-        const _Note('A clínica ainda não respondeu. Você será respondido aqui.'),
+        const _Note('A empresa ainda não respondeu. Você será respondido aqui.'),
     ];
     return RefreshIndicator(
       onRefresh: _load,
@@ -419,7 +419,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
               maxLength: 4000,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                hintText: manager ? 'Responder ao paciente' : 'Escreva para a clínica',
+                hintText: manager ? 'Responder ao paciente' : 'Escreva para a empresa',
                 counterText: '',
                 isDense: true,
               ),
@@ -450,7 +450,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
         child: Text(
           manager
               ? 'Dúvida finalizada$when. Toque em Reabrir para continuar a conversa.'
-              : 'A clínica finalizou esta dúvida$when. Se precisar, envie uma nova pergunta.',
+              : 'A empresa finalizou esta dúvida$when. Se precisar, envie uma nova pergunta.',
           textAlign: TextAlign.center,
         ),
       ),

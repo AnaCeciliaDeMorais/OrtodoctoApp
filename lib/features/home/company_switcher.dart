@@ -80,7 +80,7 @@ class RequireCompany extends StatelessWidget {
             ? 'Cadastre a sua primeira empresa para começar.'
             : session.isStaff
                 ? 'Seu acesso ainda não está ligado a uma empresa. Fale com o seu chefe.'
-                : 'Seu cadastro ainda não está ligado a uma clínica.',
+                : 'Seu cadastro ainda não está ligado a uma empresa.',
         action: session.isOwner
             ? FilledButton.icon(
                 icon: const Icon(Icons.add),

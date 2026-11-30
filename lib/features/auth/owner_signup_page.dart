@@ -96,7 +96,7 @@ class _OwnerSignupPageState extends State<OwnerSignupPage> {
             const SizedBox(height: 16),
             Text(
               'Você tem 14 dias grátis para testar, sem cartão. Depois, a assinatura custa '
-              'R\$ 60 por mês pela primeira clínica e R\$ 25 por clínica a mais.',
+              'R\$ 60 por mês pela primeira empresa e R\$ 25 por empresa a mais.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             if (_error != null) ...[

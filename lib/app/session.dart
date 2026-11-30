@@ -33,7 +33,7 @@ class AppSession extends ChangeNotifier {
   /// Assinatura do app (chefe e funcionário). Nula para cliente.
   SubscriptionInfo? subscription;
 
-  /// Dona do Ortodoctor: vê o painel de todas as clínicas assinantes.
+  /// Dona do Ortodoctor: vê o painel de todas as empresas assinantes.
   bool platformAdmin = false;
 
   /// Equipe sem assinatura em dia: o app mostra só a tela de assinatura.

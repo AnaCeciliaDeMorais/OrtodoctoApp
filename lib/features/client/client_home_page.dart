@@ -68,7 +68,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
       body: session.myPatients.isEmpty
           ? const EmptyState(
               icon: Icons.link_off,
-              message: 'Seu acesso ainda não está ligado a uma ficha na clínica. Fale com a recepção.',
+              message: 'Seu acesso ainda não está ligado a uma ficha na empresa. Fale com a recepção.',
             )
           : ContentWidth(
               child: AsyncLoader<_HomeData>(
@@ -102,7 +102,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         color: Colors.pink,
                         highlight: true,
                         title: 'Feliz aniversário, ${p.fullName.split(' ').first}!',
-                        subtitle: '${session.companies.where((c) => c.id == p.companyId).firstOrNull?.name ?? 'A clínica'}'
+                        subtitle: '${session.companies.where((c) => c.id == p.companyId).firstOrNull?.name ?? 'A empresa'}'
                             ' deseja um dia cheio de sorrisos.',
                       ),
                     for (final a in soon)
@@ -128,7 +128,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         highlight: true,
                         title: 'Hora do seu retorno de prevenção',
                         subtitle: 'Sua última consulta foi em ${f.date(prevention.lastVisit)}. '
-                            'Fale com a clínica para agendar.',
+                            'Fale com a empresa para agendar.',
                       ),
                     for (final p in promos)
                       NoticeCard(

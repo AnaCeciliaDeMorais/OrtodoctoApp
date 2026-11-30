@@ -7,7 +7,7 @@ import '../../shared/models/models.dart';
 import '../schedule/schedule_repository.dart';
 import 'client_reminders.dart';
 
-/// Quantos dias à frente mostrar os dias de atendimento da clínica.
+/// Quantos dias à frente mostrar os dias de atendimento da empresa.
 const _clinicDaysAhead = 60;
 
 class _Data {
@@ -16,8 +16,8 @@ class _Data {
   final List<ClinicDay> clinicDays;
 }
 
-/// Consultas do cliente (RN.9). Agendar é feito pela clínica (RN.11).
-/// Mostra também o retorno de prevenção e os dias de atendimento da clínica.
+/// Consultas do cliente (RN.9). Agendar é feito pela empresa (RN.11).
+/// Mostra também o retorno de prevenção e os dias de atendimento da empresa.
 class ClientAppointmentsPage extends StatelessWidget {
   const ClientAppointmentsPage({super.key});
 
@@ -76,7 +76,7 @@ class ClientAppointmentsPage extends StatelessWidget {
               } else if (p.isDue) {
                 title = 'Hora do seu retorno de prevenção';
                 subtitle = 'Venceu em ${f.date(p.dueDate)} (6 meses após a consulta de '
-                    '${f.date(p.lastVisit)}). Fale com a clínica para agendar.';
+                    '${f.date(p.lastVisit)}). Fale com a empresa para agendar.';
               } else {
                 title = 'Retorno de prevenção em ${f.date(p.dueDate)}';
                 subtitle = 'Faltam ${p.daysLeft} dia(s). Contado 6 meses após a consulta de '
@@ -98,15 +98,15 @@ class ClientAppointmentsPage extends StatelessWidget {
               if (upcoming.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('Nenhuma consulta marcada. Para agendar, fale com a clínica.'),
+                  child: Text('Nenhuma consulta marcada. Para agendar, fale com a empresa.'),
                 )
               else
                 ...upcoming.map(tile),
-              const SectionTitle('Dias de atendimento da clínica'),
+              const SectionTitle('Dias de atendimento da empresa'),
               if (d.clinicDays.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('A clínica ainda não registrou os próximos dias de atendimento.'),
+                  child: Text('A empresa ainda não registrou os próximos dias de atendimento.'),
                 )
               else
                 for (final c in d.clinicDays)
