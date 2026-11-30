@@ -5,7 +5,6 @@ import '../../core/formatters.dart' as f;
 import '../../core/widgets/common.dart';
 import '../../shared/models/models.dart';
 import '../schedule/schedule_repository.dart';
-import 'client_reminders.dart';
 
 /// Quantos dias à frente mostrar os dias de atendimento da empresa.
 const _clinicDaysAhead = 60;
@@ -52,7 +51,6 @@ class ClientAppointmentsPage extends StatelessWidget {
             final upcoming = items.where((a) => a.startsAt.isAfter(now) && a.isActive).toList()
               ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
             final past = items.where((a) => !upcoming.contains(a)).toList();
-            final prevention = preventionReturn(items);
             final scheme = Theme.of(context).colorScheme;
 
             Widget tile(Appointment a) => ListTile(

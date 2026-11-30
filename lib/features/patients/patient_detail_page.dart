@@ -9,19 +9,23 @@ import '../../shared/models/models.dart';
 import '../schedule/appointment_sheet.dart';
 import '../schedule/schedule_repository.dart';
 import 'charge_widgets.dart';
+import 'notice_widgets.dart';
+import 'notices_repository.dart';
 import 'patient_files_widgets.dart';
 import 'patient_form_sheet.dart';
 import 'patients_repository.dart';
 
 class _Data {
-  _Data(this.patient, this.appointments, this.charges, this.files);
+  _Data(this.patient, this.appointments, this.charges, this.files, this.notices);
   final Patient patient;
   final List<Appointment> appointments;
   final List<Charge> charges;
   final List<PatientFile> files;
+  final List<ClientNotice> notices;
 }
 
-/// Ficha do cliente: dados, consultas, financeiro e pasta (boletos e documentos).
+/// Ficha do cliente: dados, consultas, financeiro, pasta (boletos e documentos)
+/// e avisos que o cliente vê no app.
 class PatientDetailPage extends StatefulWidget {
   const PatientDetailPage({super.key, required this.patientId});
   final String patientId;
@@ -40,8 +44,10 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
       ScheduleRepository().forPatient(widget.patientId),
       ChargesRepository().forPatient(widget.patientId),
       PatientFilesRepository().list(widget.patientId),
+      NoticesRepository().forPatient(widget.patientId),
     ]);
-    return _Data(r[0] as Patient, r[1] as List<Appointment>, r[2] as List<Charge>, r[3] as List<PatientFile>);
+    return _Data(r[0] as Patient, r[1] as List<Appointment>, r[2] as List<Charge>, r[3] as List<PatientFile>,
+        r[4] as List<ClientNotice>);
   }
 
   void _reload() => _loader.currentState?.reload();
@@ -49,7 +55,7 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: AsyncLoader<_Data>(
         key: _loader,
         load: _load,
@@ -88,11 +94,12 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
                   itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text('Excluir cliente'))],
                 ),
               ],
-              bottom: const TabBar(tabs: [
+              bottom: const TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
                 Tab(text: 'Dados'),
                 Tab(text: 'Atendimentos'),
                 Tab(text: 'Financeiro'),
                 Tab(text: 'Pasta'),
+                Tab(text: 'Avisos'),
               ]),
             ),
             body: ContentWidth(
@@ -101,6 +108,7 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
                 _AppointmentsTab(patient: p, items: data.appointments, onChanged: _reload),
                 _FinanceTab(patient: p, charges: data.charges, onChanged: _reload),
                 _FilesTab(patient: p, files: data.files, charges: data.charges, onChanged: _reload),
+                NoticesTab(patient: p, notices: data.notices, onChanged: _reload),
               ]),
             ),
           );

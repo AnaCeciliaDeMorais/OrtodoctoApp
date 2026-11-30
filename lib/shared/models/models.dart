@@ -705,3 +705,56 @@ class PatientFile {
   bool get isBoleto => kind == 'boleto';
   bool get isPdf => (contentType ?? '').contains('pdf') || fileName.toLowerCase().endsWith('.pdf');
 }
+
+/// Aviso que a equipe cria para um cliente. O cliente vê no Início do app a
+/// partir da data do aviso.
+class ClientNotice {
+  ClientNotice({
+    required this.id,
+    required this.companyId,
+    required this.patientId,
+    required this.title,
+    required this.noticeDate,
+    this.note,
+    this.companyName,
+  });
+
+  /// Quantos dias o aviso continua no Início do cliente depois da data.
+  static const visibleDays = 30;
+
+  final String id;
+  final String companyId;
+  final String patientId;
+  final String title;
+  final DateTime noticeDate;
+  final String? note;
+  final String? companyName;
+
+  factory ClientNotice.fromMap(Map<String, dynamic> m) => ClientNotice(
+        id: m['id'] as String,
+        companyId: m['company_id'] as String,
+        patientId: m['patient_id'] as String,
+        title: m['title'] as String,
+        noticeDate: DateTime.parse(m['notice_date'] as String),
+        note: m['note'] as String?,
+        companyName: (m['companies'] as Map?)?['name'] as String?,
+      );
+
+  Map<String, dynamic> toMap() => {
+        'company_id': companyId,
+        'patient_id': patientId,
+        'title': title.trim(),
+        'notice_date': isoDate(noticeDate),
+        'note': (note ?? '').trim().isEmpty ? null : note!.trim(),
+      };
+
+  /// Ainda vai aparecer para o cliente (data no futuro).
+  bool get isScheduled => dayOnly(noticeDate).isAfter(dayOnly(DateTime.now()));
+
+  /// Aparece hoje no Início do cliente.
+  bool get isVisibleNow {
+    final today = dayOnly(DateTime.now());
+    final day = dayOnly(noticeDate);
+    return !day.isAfter(today) && today.difference(day).inDays <= visibleDays;
+  }
+}
