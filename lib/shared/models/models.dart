@@ -215,7 +215,7 @@ enum AppointmentStatus {
 /// Etiquetas padrão: usadas se a empresa ainda não tiver a lista no banco.
 const appointmentLabels = ['Consulta', 'Avaliação', 'Manutenção', 'Retorno', 'Urgência', 'Procedimento'];
 
-/// Etiqueta de agendamento da empresa (gerenciada pelo chefe).
+/// Etiqueta de agendamento da empresa (gerenciada pelo chefe e funcionários).
 class AppointmentLabel {
   AppointmentLabel({required this.id, required this.companyId, required this.name, this.position = 0});
 

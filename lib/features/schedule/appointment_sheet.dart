@@ -182,7 +182,7 @@ class _AppointmentSheetState extends State<AppointmentSheet> {
         ),
         Row(children: [
           const Expanded(child: Text('Etiqueta')),
-          if (SessionScope.of(context).isOwner)
+          if (SessionScope.of(context).isManager)
             TextButton.icon(
               icon: const Icon(Icons.edit_outlined, size: 18),
               label: const Text('Gerenciar'),

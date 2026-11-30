@@ -6,8 +6,8 @@ import '../../shared/models/models.dart';
 import '../home/company_switcher.dart';
 import 'labels_repository.dart';
 
-/// Chefe: adiciona, renomeia, reordena e exclui as etiquetas de agendamento
-/// da empresa em uso (Consulta, Avaliação, Retorno...).
+/// Chefe e funcionários: adicionam, renomeiam, reordenam e excluem as etiquetas
+/// de agendamento da empresa em uso (Consulta, Avaliação, Retorno...).
 class LabelsPage extends StatefulWidget {
   const LabelsPage({super.key});
 

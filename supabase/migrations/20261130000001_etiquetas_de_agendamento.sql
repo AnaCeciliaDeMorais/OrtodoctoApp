@@ -1,8 +1,9 @@
 -- =============================================================================
 -- 30/11/2026 — Etiquetas de agendamento gerenciáveis
 -- Cada empresa tem a própria lista de etiquetas (Consulta, Avaliação, ...).
--- O chefe (gestor) adiciona, renomeia, reordena e exclui em
--- "Mais > Etiquetas de agendamento". Funcionário e paciente só usam/veem.
+-- O chefe (gestor) e os funcionários da empresa adicionam, renomeiam,
+-- reordenam e excluem em
+-- "Mais > Etiquetas de agendamento". O paciente só vê.
 --
 -- - Ao RENOMEAR uma etiqueta, os agendamentos da empresa que usavam o nome
 --   antigo passam a mostrar o nome novo.
@@ -43,7 +44,7 @@ create trigger appointment_labels_trim before insert or update on public.appoint
 
 -- Renomear: atualiza os agendamentos da mesma empresa que usavam o nome antigo.
 -- SECURITY DEFINER para não depender da policy de appointments; só roda quando
--- o UPDATE na etiqueta já passou pelo RLS (só o chefe dono da empresa).
+-- o UPDATE na etiqueta já passou pelo RLS (chefe ou funcionário da empresa).
 create or replace function public.appointment_labels_rename()
 returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -92,7 +93,7 @@ select public.seed_appointment_labels(c.id)
   from public.companies c
  where not exists (select 1 from public.appointment_labels l where l.company_id = c.id);
 
--- RLS: equipe e pacientes da empresa leem; só o chefe dono altera.
+-- RLS: pacientes da empresa leem; chefe e funcionários da empresa alteram.
 alter table public.appointment_labels enable row level security;
 
 drop policy if exists appointment_labels_select on public.appointment_labels;
@@ -101,7 +102,7 @@ create policy appointment_labels_select on public.appointment_labels for select 
 
 drop policy if exists appointment_labels_write on public.appointment_labels;
 create policy appointment_labels_write on public.appointment_labels for all to authenticated
-  using (public.owns_company(company_id)) with check (public.owns_company(company_id));
+  using (public.can_manage(company_id)) with check (public.can_manage(company_id));
 
 grant select, insert, update, delete on public.appointment_labels to authenticated;
 
