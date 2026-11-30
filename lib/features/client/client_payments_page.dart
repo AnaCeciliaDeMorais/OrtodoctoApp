@@ -9,7 +9,7 @@ import '../patients/patient_files_widgets.dart';
 import '../patients/patients_repository.dart';
 
 /// Pagamentos do cliente: em aberto, vencidos e pagos, e a pasta com os
-/// boletos e documentos que a clínica anexou.
+/// boletos e documentos que a empresa anexou.
 /// O cliente não dá baixa no próprio pagamento (RN.10).
 class ClientPaymentsPage extends StatelessWidget {
   const ClientPaymentsPage({super.key});
@@ -84,7 +84,7 @@ class ClientPaymentsPage extends StatelessWidget {
               const SectionTitle('Boletos e documentos'),
               if (files.isEmpty)
                 const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16), child: Text('A clínica ainda não anexou arquivos.'))
+                    padding: EdgeInsets.symmetric(horizontal: 16), child: Text('A empresa ainda não anexou arquivos.'))
               else
                 for (final file in files) PatientFileTile(file: file),
             ]);

@@ -33,13 +33,13 @@ class AppSession extends ChangeNotifier {
   /// Assinatura do app (chefe e funcionário). Nula para cliente.
   SubscriptionInfo? subscription;
 
-  /// Dona do Ortodoctor: vê o painel de todas as clínicas assinantes.
+  /// Dona do Ortodoctor: vê o painel de todas as empresas assinantes.
   bool platformAdmin = false;
 
   /// Equipe sem assinatura em dia: o app mostra só a tela de assinatura.
   bool get subscriptionBlocked => isManager && subscription != null && !subscription!.access;
 
-  /// Fichas do cliente logado (uma por empresa em que ele é paciente).
+  /// Fichas do cliente logado (uma por empresa em que ele é cliente).
   List<Patient> myPatients = [];
 
   bool get ready => _ready;
@@ -111,7 +111,7 @@ class AppSession extends ChangeNotifier {
       }
       if (ownerArea && p.role != UserRole.owner) {
         await sb.auth.signOut();
-        throw AppException('Esta conta não é de gestor. Use a aba "Clínica".');
+        throw AppException('Esta conta não é de gestor. Use a aba "Empresa".');
       }
       if (!ownerArea && p.role == UserRole.owner) {
         await sb.auth.signOut();

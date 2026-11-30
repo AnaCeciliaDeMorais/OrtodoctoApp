@@ -6,8 +6,10 @@ import '../../core/formatters.dart' as f;
 import '../../shared/models/models.dart';
 
 /// Regras dos avisos do cliente, usadas no Início, em Consultas e no alerta
-/// que aparece 1 hora antes do atendimento. O retorno periódico não é mais
-/// automático: a equipe cria avisos na ficha do cliente (aba Avisos).
+/// que aparece 1 hora antes da consulta.
+
+/// Intervalo do retorno de prevenção, contado a partir da última consulta.
+const preventionMonths = 6;
 
 /// Consultas ainda por acontecer (agendadas ou confirmadas), da mais próxima
 /// para a mais distante.
@@ -135,7 +137,7 @@ class _AppointmentAlertWatcherState extends State<AppointmentAlertWatcher> {
           const Icon(Icons.alarm, color: Colors.white),
           const SizedBox(width: 12),
           Expanded(
-            child: Text('Lembrete: sua consulta começa ${minutesUntil(a.startsAt)}, '
+            child: Text('Lembrete: seu atendimento começa ${minutesUntil(a.startsAt)}, '
                 'às ${f.time(a.startsAt)}.'),
           ),
         ]),

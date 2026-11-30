@@ -44,7 +44,7 @@ class _HomeShellState extends State<HomeShell> {
           ],
         UserRole.client => const [
             _Dest('Início', Icons.home_outlined, Icons.home, ClientHomePage()),
-            _Dest('Consultas', Icons.event_outlined, Icons.event, ClientAppointmentsPage()),
+            _Dest('Atendimentos', Icons.event_outlined, Icons.event, ClientAppointmentsPage()),
             _Dest('Pagamentos', Icons.receipt_long_outlined, Icons.receipt_long, ClientPaymentsPage()),
             _Dest('Produtos', Icons.storefront_outlined, Icons.storefront, ProductsPage()),
             _Dest('Mais', Icons.menu, Icons.menu, MorePage()),

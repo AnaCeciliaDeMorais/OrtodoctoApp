@@ -71,7 +71,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
       body: session.myPatients.isEmpty
           ? const EmptyState(
               icon: Icons.link_off,
-              message: 'Seu acesso ainda não está ligado a uma ficha na clínica. Fale com a recepção.',
+              message: 'Seu acesso ainda não está ligado a uma ficha na empresa. Fale com a empresa.',
             )
           : ContentWidth(
               child: AsyncLoader<_HomeData>(
@@ -103,7 +103,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         color: Colors.pink,
                         highlight: true,
                         title: 'Feliz aniversário, ${p.fullName.split(' ').first}!',
-                        subtitle: '${session.companies.where((c) => c.id == p.companyId).firstOrNull?.name ?? 'A clínica'}'
+                        subtitle: '${session.companies.where((c) => c.id == p.companyId).firstOrNull?.name ?? 'A empresa'}'
                             ' deseja um dia cheio de sorrisos.',
                       ),
                     for (final a in soon)
@@ -111,7 +111,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         icon: Icons.alarm,
                         color: scheme.error,
                         highlight: true,
-                        title: 'Sua consulta começa ${minutesUntil(a.startsAt)}',
+                        title: 'Seu atendimento começa ${minutesUntil(a.startsAt)}',
                         subtitle: 'Hoje às ${f.time(a.startsAt)}'
                             '${a.label != null ? ' · ${a.label}' : ''}${where(a)}',
                       ),
@@ -119,19 +119,17 @@ class _ClientHomePageState extends State<ClientHomePage> {
                       NoticeCard(
                         icon: Icons.event_available,
                         color: scheme.primary,
-                        title: 'Próxima consulta: ${f.dayLong(later.first.startsAt)}',
+                        title: 'Próximo atendimento: ${f.dayLong(later.first.startsAt)}',
                         subtitle: 'às ${f.time(later.first.startsAt)}${where(later.first)}',
                       ),
                     for (final n in d.notices)
                       NoticeCard(
                         icon: Icons.campaign_outlined,
                         color: Colors.teal,
-                        highlight: f.dayOnly(n.noticeDate) == today,
-                        title: n.title,
-                        subtitle: [
-                          if (n.note != null) n.note!,
-                          [f.date(n.noticeDate), if (several && n.companyName != null) n.companyName!].join(' · '),
-                        ].join('\n'),
+                        highlight: true,
+                        title: 'Hora do seu retorno periódico',
+                        subtitle: 'Seu último atendimento foi em ${f.date(prevention.lastVisit)}. '
+                            'Fale com a empresa para agendar.',
                       ),
                     for (final p in promos)
                       NoticeCard(

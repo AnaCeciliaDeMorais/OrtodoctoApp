@@ -96,7 +96,7 @@ class _PatientDetailPageState extends State<PatientDetailPage> {
               ],
               bottom: const TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
                 Tab(text: 'Dados'),
-                Tab(text: 'Consultas'),
+                Tab(text: 'Atendimentos'),
                 Tab(text: 'Financeiro'),
                 Tab(text: 'Pasta'),
                 Tab(text: 'Avisos'),
@@ -153,7 +153,7 @@ class _DataTab extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.phone_iphone),
           title: const Text('Cliente já tem acesso'),
-          subtitle: const Text('Ele vê consultas, pagamentos, produtos e pode tirar dúvidas.'),
+          subtitle: const Text('Ele vê atendimentos, pagamentos, produtos e pode tirar dúvidas.'),
           trailing: TextButton(
             onPressed: () async {
               final ok = await confirm(context, 'Remover acesso',
@@ -269,7 +269,7 @@ class _AppointmentsTab extends StatelessWidget {
         label: const Text('Agendar'),
       ),
       body: items.isEmpty
-          ? const EmptyState(icon: Icons.event_note, message: 'Nenhuma consulta registrada.')
+          ? const EmptyState(icon: Icons.event_note, message: 'Nenhum atendimento registrado.')
           : ListView.separated(
               padding: const EdgeInsets.only(bottom: 96),
               itemCount: items.length,
@@ -341,7 +341,7 @@ class _FinanceTab extends StatelessWidget {
   }
 }
 
-/// Pasta do paciente: boletos e documentos que ele vê e baixa no app.
+/// Pasta do cliente: boletos e documentos que ele vê e baixa no app.
 class _FilesTab extends StatelessWidget {
   const _FilesTab({required this.patient, required this.files, required this.charges, required this.onChanged});
   final Patient patient;
@@ -369,8 +369,8 @@ class _FilesTab extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Text(
             patient.hasAccess
-                ? 'O paciente vê e baixa estes arquivos na área dele do app.'
-                : 'O paciente ainda não tem acesso ao app. Crie o acesso na aba Dados para ele ver estes arquivos.',
+                ? 'O cliente vê e baixa estes arquivos na área dele do app.'
+                : 'O cliente ainda não tem acesso ao app. Crie o acesso na aba Dados para ele ver estes arquivos.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),

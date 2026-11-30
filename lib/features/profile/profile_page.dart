@@ -8,7 +8,7 @@ import '../../core/widgets/common.dart';
 import '../auth/new_password_page.dart';
 
 /// Perfil da equipe (RF.15): nome, telefone, senha e sair.
-/// Vale para o gestor (chefe) e para o funcionário; o paciente usa "Meus dados".
+/// Vale para o gestor (chefe) e para o funcionário; o cliente usa "Meus dados".
 /// O tema fica no ícone do canto superior direito de "Mais".
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});

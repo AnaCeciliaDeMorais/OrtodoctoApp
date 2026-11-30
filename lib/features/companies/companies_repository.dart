@@ -9,7 +9,7 @@ class CompaniesRepository {
     final row = id == null
         ? await sb.from('companies').insert({...data, 'owner_id': currentUserId}).select().single()
         : await sb.from('companies').update(data).eq('id', id).select().single();
-    // Empresa nova muda o valor da assinatura (clínica a mais).
+    // Empresa nova muda o valor da assinatura (empresa a mais).
     if (id == null) await BillingRepository().syncValue();
     return Company.fromMap(row);
   }
