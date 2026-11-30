@@ -37,7 +37,7 @@ class MorePage extends StatelessWidget {
               () => open(const SubscriptionPage())),
         if (session.platformAdmin)
           _item(Icons.admin_panel_settings_outlined, 'Clínicas assinantes',
-              'Administração da Multi Enterprise', () => open(const SubscribersPage())),
+              'Administração da Multi Enterprises', () => open(const SubscribersPage())),
       ],
       if (session.isManager)
         _item(Icons.label_outline, 'Etiquetas de agendamento', 'Adicionar, renomear e excluir',

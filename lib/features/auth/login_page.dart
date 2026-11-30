@@ -100,11 +100,11 @@ class _LoginPageState extends State<LoginPage> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: Image.asset('assets/marca/icone.png',
-                          width: 96, height: 96, semanticLabel: 'Logo Multi Enterprise'),
+                          width: 96, height: 96, semanticLabel: 'Logo Multi Enterprises'),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text('Multi Enterprise',
+                  Text('Multi Enterprises',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.bold, color: scheme.primary)),

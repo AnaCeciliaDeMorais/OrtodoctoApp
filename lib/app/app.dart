@@ -31,7 +31,7 @@ class _OrtodoctorAppState extends State<OrtodoctorApp> {
       child: ValueListenableBuilder<ThemeMode>(
         valueListenable: themeMode,
         builder: (context, mode, _) => MaterialApp(
-          title: 'Multi Enterprise',
+          title: 'Multi Enterprises',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
