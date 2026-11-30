@@ -1,11 +1,11 @@
 {
-    "name": "Multi Enterprise",
-    "short_name": "Multi Enterprise",
+    "name": "Multi Enterprises",
+    "short_name": "Multi Enterprises",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#0E7C86",
-    "description": "Multi Enterprise — agenda, caixa, clientes e produtos para clínicas.",
+    "description": "Multi Enterprises — agenda, caixa, clientes e produtos para clínicas.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

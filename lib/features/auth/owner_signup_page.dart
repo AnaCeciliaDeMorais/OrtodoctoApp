@@ -7,7 +7,7 @@ import '../../core/validators.dart';
 import '../../core/widgets/common.dart';
 
 /// Cadastro do chefe (Staff Alfa — RF.17). Exige o código de cadastro definido
-/// no servidor, para que só quem a Multi Enterprise autorizar crie contas de gestor.
+/// no servidor, para que só quem a Multi Enterprises autorizar crie contas de gestor.
 class OwnerSignupPage extends StatefulWidget {
   const OwnerSignupPage({super.key});
 
@@ -100,7 +100,7 @@ class _OwnerSignupPageState extends State<OwnerSignupPage> {
               controller: _code,
               decoration: const InputDecoration(
                 labelText: 'Código de cadastro',
-                helperText: 'Fornecido pela administração da Multi Enterprise',
+                helperText: 'Fornecido pela administração da Multi Enterprises',
               ),
               validator: Validators.required,
             ),
