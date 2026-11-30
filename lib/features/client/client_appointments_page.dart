@@ -16,7 +16,7 @@ class _Data {
 }
 
 /// Consultas do cliente (RN.9). Agendar é feito pela empresa (RN.11).
-/// Mostra também o retorno de prevenção e os dias de atendimento da empresa.
+/// Mostra também os dias de atendimento da empresa.
 class ClientAppointmentsPage extends StatelessWidget {
   const ClientAppointmentsPage({super.key});
 
@@ -63,35 +63,7 @@ class ClientAppointmentsPage extends StatelessWidget {
                   trailing: StatusChip(a.status.label, a.status.color),
                 );
 
-            Widget? preventionCard() {
-              final p = prevention;
-              if (p == null) return null;
-              final String title;
-              final String subtitle;
-              if (p.scheduled) {
-                title = 'Retorno periódico: atendimento já marcado';
-                subtitle = 'Último atendimento em ${f.date(p.lastVisit)}.';
-              } else if (p.isDue) {
-                title = 'Hora do seu retorno periódico';
-                subtitle = 'Venceu em ${f.date(p.dueDate)} (6 meses após o atendimento de '
-                    '${f.date(p.lastVisit)}). Fale com a empresa para agendar.';
-              } else {
-                title = 'Retorno periódico em ${f.date(p.dueDate)}';
-                subtitle = 'Faltam ${p.daysLeft} dia(s). Contado 6 meses após o atendimento de '
-                    '${f.date(p.lastVisit)}.';
-              }
-              return NoticeCard(
-                icon: Icons.health_and_safety_outlined,
-                color: Colors.teal,
-                highlight: p.isDue && !p.scheduled,
-                title: title,
-                subtitle: subtitle,
-              );
-            }
-
-            final pc = preventionCard();
             return ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-              if (pc != null) ...[const SectionTitle('Retorno periódico'), pc],
               const SectionTitle('Próximas'),
               if (upcoming.isEmpty)
                 const Padding(
