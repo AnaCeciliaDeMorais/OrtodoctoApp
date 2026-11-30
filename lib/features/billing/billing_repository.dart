@@ -95,9 +95,9 @@ class SubscriberRow {
 
 /// Preços mostrados na tela (os valores cobrados vêm do servidor).
 class Prices {
-  static const monthly = 129.0;
+  static const monthly = 115.0;
   static const monthlyExtra = 79.0;
-  static const yearly = 1290.0;
+  static const yearly = 1150.0;
   static const yearlyExtra = 790.0;
 
   static double of(bool annual, int companies) {

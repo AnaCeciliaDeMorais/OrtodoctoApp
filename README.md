@@ -84,8 +84,8 @@ O gestor cria a conta no site (aba **Gestor** > **Criar conta de gestor**, só a
    supabase secrets set ASAAS_WEBHOOK_TOKEN=<uma-senha-longa-qualquer>
    # só no ambiente de testes:
    supabase secrets set ASAAS_API_URL=https://api-sandbox.asaas.com/v3
-   # preços (opcionais; padrão 129, 79, 1290 e 790):
-   supabase secrets set PRICE_MONTHLY=129 PRICE_MONTHLY_EXTRA=79 PRICE_YEARLY=1290 PRICE_YEARLY_EXTRA=790
+   # preços (opcionais; padrão 115, 79, 1150 e 790):
+   supabase secrets set PRICE_MONTHLY=115 PRICE_MONTHLY_EXTRA=79 PRICE_YEARLY=1150 PRICE_YEARLY_EXTRA=790
    ```
    Se mudar os preços, mude também `Prices` em `lib/features/billing/billing_repository.dart` (é o que aparece na tela).
 3. No Asaas, **Integrações > Webhooks** > novo webhook: URL `https://<id-do-projeto>.supabase.co/functions/v1/billing-webhook`, token de autenticação = o mesmo `ASAAS_WEBHOOK_TOKEN`, eventos de **cobranças** e de **assinaturas**.
