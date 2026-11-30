@@ -70,7 +70,7 @@ class QuestionsRepository {
 
 enum _Filter { open, waiting, closed, all }
 
-/// Dúvidas (RF.16): o paciente pergunta e a conversa continua até a empresa
+/// Dúvidas (RF.16): o cliente pergunta e a conversa continua até a empresa
 /// finalizar. Tocar numa dúvida abre a conversa.
 class QuestionsPage extends StatefulWidget {
   const QuestionsPage({super.key});
@@ -235,7 +235,7 @@ class _QuestionCard extends StatelessWidget {
   }
 }
 
-/// Conversa de uma dúvida: mensagens do paciente e da empresa, campo para
+/// Conversa de uma dúvida: mensagens do cliente e da empresa, campo para
 /// responder e, para a empresa, finalizar ou reabrir.
 class QuestionChatPage extends StatefulWidget {
   const QuestionChatPage({super.key, required this.question});
@@ -313,7 +313,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
     final closing = !_q.closed;
     if (closing &&
         !await confirm(context, 'Finalizar dúvida',
-            'O paciente verá a dúvida como finalizada e não poderá mais escrever nela. Você pode reabrir depois.',
+            'O cliente verá a dúvida como finalizada e não poderá mais escrever nela. Você pode reabrir depois.',
             ok: 'Finalizar')) {
       return;
     }
@@ -376,7 +376,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
       _Bubble(
         text: _q.message,
         time: _q.createdAt,
-        author: manager ? (_q.patientName ?? 'Paciente') : 'Você',
+        author: manager ? (_q.patientName ?? 'Cliente') : 'Você',
         mine: !manager,
       ),
       for (final m in messages)
@@ -385,7 +385,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
           time: m.createdAt,
           author: m.fromClinic
               ? (manager ? (m.authorName ?? 'Empresa') : 'Empresa')
-              : (manager ? (_q.patientName ?? 'Paciente') : 'Você'),
+              : (manager ? (_q.patientName ?? 'Cliente') : 'Você'),
           mine: m.fromClinic == manager,
         ),
       if (!_q.closed && !_q.waitingPatient && !manager)
@@ -419,7 +419,7 @@ class _QuestionChatPageState extends State<QuestionChatPage> {
               maxLength: 4000,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                hintText: manager ? 'Responder ao paciente' : 'Escreva para a empresa',
+                hintText: manager ? 'Responder ao cliente' : 'Escreva para a empresa',
                 counterText: '',
                 isDense: true,
               ),

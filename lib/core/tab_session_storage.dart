@@ -6,7 +6,7 @@ import 'tab_session_storage_stub.dart'
 
 /// Na web, cada aba do navegador guarda o próprio login (sessionStorage).
 /// Assim dá para ter, por exemplo, o gestor numa aba, um funcionário em
-/// outra e um paciente numa terceira, sem um derrubar o outro.
+/// outra e um cliente numa terceira, sem um derrubar o outro.
 /// O login continua ao recarregar a página; ao fechar a aba, é preciso
 /// entrar de novo. No celular nada muda (usa o armazenamento padrão).
 ///

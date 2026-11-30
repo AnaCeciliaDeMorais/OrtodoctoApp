@@ -39,7 +39,7 @@ class AppSession extends ChangeNotifier {
   /// Equipe sem assinatura em dia: o app mostra só a tela de assinatura.
   bool get subscriptionBlocked => isManager && subscription != null && !subscription!.access;
 
-  /// Fichas do cliente logado (uma por empresa em que ele é paciente).
+  /// Fichas do cliente logado (uma por empresa em que ele é cliente).
   List<Patient> myPatients = [];
 
   bool get ready => _ready;

@@ -128,7 +128,7 @@ class _CompanyFormState extends State<_CompanyForm> {
           ),
           DropdownButtonFormField<int>(
             initialValue: _max,
-            decoration: const InputDecoration(labelText: 'Pacientes por horário'),
+            decoration: const InputDecoration(labelText: 'Clientes por horário'),
             items: [
               for (final m in [1, 2, 3, 4])
                 DropdownMenuItem(value: m, child: Text('$m')),

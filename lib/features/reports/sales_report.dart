@@ -124,9 +124,9 @@ Uint8List buildSalesReportXlsx({
   // Colunas na ordem do modelo (A a H). No relatório geral do chefe entra
   // a coluna "empresa" no fim.
   final headers = [
-    'Nome paciente',
+    'Nome cliente',
     'Responsável',
-    'CPF paciente/\nresponsável',
+    'CPF cliente/\nresponsável',
     'Forma de pagamento',
     'Data de pagamento',
     'vencimento',
@@ -265,9 +265,9 @@ Future<Uint8List> buildSalesReportPdf({
   const line = PdfColor.fromInt(0xFFC8C8C8);
   const small = pw.TextStyle(fontSize: 8);
   final headers = [
-    'Nome paciente',
+    'Nome cliente',
     'Responsável',
-    'CPF paciente/\nresponsável',
+    'CPF cliente/\nresponsável',
     'Forma de pagamento',
     'Data de pagamento',
     'vencimento',

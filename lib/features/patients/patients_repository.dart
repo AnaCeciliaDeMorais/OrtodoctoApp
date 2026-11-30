@@ -140,9 +140,9 @@ class PaymentPart {
       };
 }
 
-/// Pasta do paciente no Storage (bucket privado): boletos e documentos.
-/// Caminho: `empresa/paciente/arquivo`. O RLS libera a equipe da empresa
-/// e o próprio paciente (só leitura).
+/// Pasta do cliente no Storage (bucket privado): boletos e documentos.
+/// Caminho: `empresa/cliente/arquivo`. O RLS libera a equipe da empresa
+/// e o próprio cliente (só leitura).
 class PatientFilesRepository {
   static const bucket = 'patient-files';
   static const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
@@ -210,7 +210,7 @@ class PatientFilesRepository {
     await _removeObjects([file.filePath]);
   }
 
-  /// Usado ao excluir a ficha do paciente.
+  /// Usado ao excluir a ficha do cliente.
   Future<void> removeAllOf(String patientId) async {
     final files = await list(patientId);
     if (files.isEmpty) return;

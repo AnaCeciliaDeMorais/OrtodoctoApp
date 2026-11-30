@@ -153,7 +153,7 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
           ]),
           TextFormField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'Nome do produto ou tratamento'),
+            decoration: const InputDecoration(labelText: 'Nome do produto ou serviço'),
             validator: Validators.required,
           ),
           TextFormField(

@@ -182,7 +182,7 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   'O acesso da sua equipe está pausado. Assine ou pague a fatura em aberto para '
-                  'liberar o app. Seus pacientes continuam com acesso aos dados deles.',
+                  'liberar o app. Seus clientes continuam com acesso aos dados deles.',
                   style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
@@ -230,7 +230,7 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
                 'R\$ ${f.moneyInput(Prices.monthly)} por mês pela primeira empresa e '
                 'R\$ ${f.moneyInput(Prices.monthlyExtra)} por empresa a mais. '
                 'No plano anual você paga 10 meses e usa 12. '
-                'Funcionários e pacientes ilimitados.',
+                'Funcionários e clientes ilimitados.',
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 16),

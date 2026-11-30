@@ -68,7 +68,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
       body: session.myPatients.isEmpty
           ? const EmptyState(
               icon: Icons.link_off,
-              message: 'Seu acesso ainda não está ligado a uma ficha na empresa. Fale com a recepção.',
+              message: 'Seu acesso ainda não está ligado a uma ficha na empresa. Fale com a empresa.',
             )
           : ContentWidth(
               child: AsyncLoader<_HomeData>(
@@ -110,7 +110,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         icon: Icons.alarm,
                         color: scheme.error,
                         highlight: true,
-                        title: 'Sua consulta começa ${minutesUntil(a.startsAt)}',
+                        title: 'Seu atendimento começa ${minutesUntil(a.startsAt)}',
                         subtitle: 'Hoje às ${f.time(a.startsAt)}'
                             '${a.label != null ? ' · ${a.label}' : ''}${where(a)}',
                       ),
@@ -118,7 +118,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
                       NoticeCard(
                         icon: Icons.event_available,
                         color: scheme.primary,
-                        title: 'Próxima consulta: ${f.dayLong(later.first.startsAt)}',
+                        title: 'Próximo atendimento: ${f.dayLong(later.first.startsAt)}',
                         subtitle: 'às ${f.time(later.first.startsAt)}${where(later.first)}',
                       ),
                     if (showPrevention)
@@ -126,8 +126,8 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         icon: Icons.health_and_safety_outlined,
                         color: Colors.teal,
                         highlight: true,
-                        title: 'Hora do seu retorno de prevenção',
-                        subtitle: 'Sua última consulta foi em ${f.date(prevention.lastVisit)}. '
+                        title: 'Hora do seu retorno periódico',
+                        subtitle: 'Seu último atendimento foi em ${f.date(prevention.lastVisit)}. '
                             'Fale com a empresa para agendar.',
                       ),
                     for (final p in promos)
