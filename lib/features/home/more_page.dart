@@ -8,6 +8,7 @@ import '../billing/subscription_page.dart';
 import '../client/client_data_page.dart';
 import '../companies/clinic_days_page.dart';
 import '../companies/companies_page.dart';
+import '../dashboard/dashboard_page.dart';
 import '../profile/profile_page.dart';
 import '../questions/questions_page.dart';
 import '../reports/reports_page.dart';
@@ -24,6 +25,8 @@ class MorePage extends StatelessWidget {
 
     final items = <Widget>[
       if (session.isOwner) ...[
+        _item(Icons.insights_outlined, 'Dashboard', 'Gráficos de lucro e atendimentos',
+            () => open(const DashboardPage())),
         _item(Icons.bar_chart, 'Relatórios', 'Faturamento, inadimplência, atendimentos e caixas',
             () => open(const ReportsPage())),
         _item(Icons.verified_outlined, 'Aprovações', 'Pagamentos recebidos pela equipe',
