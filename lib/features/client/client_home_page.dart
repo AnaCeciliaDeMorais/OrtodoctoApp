@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../core/widgets/common.dart';
 import '../../shared/models/models.dart';
 import '../home/company_switcher.dart';
+import '../patients/notices_repository.dart';
 import '../patients/patients_repository.dart';
 import '../products/product_card.dart';
 import '../products/products_repository.dart';
@@ -15,14 +16,15 @@ import '../schedule/schedule_repository.dart';
 import 'client_reminders.dart';
 
 class _HomeData {
-  _HomeData(this.appointments, this.charges, this.promos);
+  _HomeData(this.appointments, this.charges, this.promos, this.notices);
   final List<Appointment> appointments;
   final List<Charge> charges;
   final List<Product> promos;
+  final List<ClientNotice> notices;
 }
 
-/// Início do cliente: avisos (consulta em 1 hora, aniversário, promoções,
-/// retorno de prevenção, vencimentos) e destaques.
+/// Início do cliente: avisos (consulta em 1 hora, aniversário, avisos criados
+/// pela equipe, promoções, vencimentos) e destaques.
 class ClientHomePage extends StatefulWidget {
   const ClientHomePage({super.key});
 
@@ -54,9 +56,10 @@ class _ClientHomePageState extends State<ClientHomePage> {
       ScheduleRepository().mine(),
       ChargesRepository().mine(),
       company == null ? Future.value(<Product>[]) : ProductsRepository().list(company.id),
+      NoticesRepository().mine(),
     ]);
     final products = (r[2] as List<Product>).where((p) => p.active && (p.onPromotion || p.featured)).toList();
-    return _HomeData(r[0] as List<Appointment>, r[1] as List<Charge>, products);
+    return _HomeData(r[0] as List<Appointment>, r[1] as List<Charge>, products, r[3] as List<ClientNotice>);
   }
 
   @override
@@ -81,8 +84,6 @@ class _ClientHomePageState extends State<ClientHomePage> {
                   final soon = startingWithinAnHour(d.appointments, now);
                   final later = next.where((a) => !soon.contains(a)).toList();
                   final birthdays = birthdayToday(session.myPatients, now);
-                  final prevention = preventionReturn(d.appointments);
-                  final showPrevention = prevention != null && prevention.isDue && !prevention.scheduled;
                   final promos = d.promos.where((p) => p.onPromotion).toList();
                   final overdue = d.charges.where((c) => c.isOverdue).toList();
                   final dueSoon = d.charges
@@ -121,14 +122,16 @@ class _ClientHomePageState extends State<ClientHomePage> {
                         title: 'Próxima consulta: ${f.dayLong(later.first.startsAt)}',
                         subtitle: 'às ${f.time(later.first.startsAt)}${where(later.first)}',
                       ),
-                    if (showPrevention)
+                    for (final n in d.notices)
                       NoticeCard(
-                        icon: Icons.health_and_safety_outlined,
+                        icon: Icons.campaign_outlined,
                         color: Colors.teal,
-                        highlight: true,
-                        title: 'Hora do seu retorno de prevenção',
-                        subtitle: 'Sua última consulta foi em ${f.date(prevention.lastVisit)}. '
-                            'Fale com a clínica para agendar.',
+                        highlight: f.dayOnly(n.noticeDate) == today,
+                        title: n.title,
+                        subtitle: [
+                          if (n.note != null) n.note!,
+                          [f.date(n.noticeDate), if (several && n.companyName != null) n.companyName!].join(' · '),
+                        ].join('\n'),
                       ),
                     for (final p in promos)
                       NoticeCard(

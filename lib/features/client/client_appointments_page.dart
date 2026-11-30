@@ -5,7 +5,6 @@ import '../../core/formatters.dart' as f;
 import '../../core/widgets/common.dart';
 import '../../shared/models/models.dart';
 import '../schedule/schedule_repository.dart';
-import 'client_reminders.dart';
 
 /// Quantos dias à frente mostrar os dias de atendimento da clínica.
 const _clinicDaysAhead = 60;
@@ -17,7 +16,7 @@ class _Data {
 }
 
 /// Consultas do cliente (RN.9). Agendar é feito pela clínica (RN.11).
-/// Mostra também o retorno de prevenção e os dias de atendimento da clínica.
+/// Mostra também os dias de atendimento da clínica.
 class ClientAppointmentsPage extends StatelessWidget {
   const ClientAppointmentsPage({super.key});
 
@@ -52,7 +51,6 @@ class ClientAppointmentsPage extends StatelessWidget {
             final upcoming = items.where((a) => a.startsAt.isAfter(now) && a.isActive).toList()
               ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
             final past = items.where((a) => !upcoming.contains(a)).toList();
-            final prevention = preventionReturn(items);
             final scheme = Theme.of(context).colorScheme;
 
             Widget tile(Appointment a) => ListTile(
@@ -65,35 +63,7 @@ class ClientAppointmentsPage extends StatelessWidget {
                   trailing: StatusChip(a.status.label, a.status.color),
                 );
 
-            Widget? preventionCard() {
-              final p = prevention;
-              if (p == null) return null;
-              final String title;
-              final String subtitle;
-              if (p.scheduled) {
-                title = 'Retorno de prevenção: consulta já marcada';
-                subtitle = 'Última consulta em ${f.date(p.lastVisit)}.';
-              } else if (p.isDue) {
-                title = 'Hora do seu retorno de prevenção';
-                subtitle = 'Venceu em ${f.date(p.dueDate)} (6 meses após a consulta de '
-                    '${f.date(p.lastVisit)}). Fale com a clínica para agendar.';
-              } else {
-                title = 'Retorno de prevenção em ${f.date(p.dueDate)}';
-                subtitle = 'Faltam ${p.daysLeft} dia(s). Contado 6 meses após a consulta de '
-                    '${f.date(p.lastVisit)}.';
-              }
-              return NoticeCard(
-                icon: Icons.health_and_safety_outlined,
-                color: Colors.teal,
-                highlight: p.isDue && !p.scheduled,
-                title: title,
-                subtitle: subtitle,
-              );
-            }
-
-            final pc = preventionCard();
             return ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-              if (pc != null) ...[const SectionTitle('Prevenção'), pc],
               const SectionTitle('Próximas'),
               if (upcoming.isEmpty)
                 const Padding(
