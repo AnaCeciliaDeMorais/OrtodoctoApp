@@ -2,16 +2,22 @@ import '../../core/formatters.dart';
 import '../../core/functions.dart';
 import '../../core/supabase.dart';
 import '../../shared/models/models.dart';
+import '../billing/billing_repository.dart';
 
 class CompaniesRepository {
   Future<Company> save(String? id, Map<String, dynamic> data) async {
     final row = id == null
         ? await sb.from('companies').insert({...data, 'owner_id': currentUserId}).select().single()
         : await sb.from('companies').update(data).eq('id', id).select().single();
+    // Empresa nova muda o valor da assinatura (clínica a mais).
+    if (id == null) await BillingRepository().syncValue();
     return Company.fromMap(row);
   }
 
-  Future<void> delete(String id) => sb.from('companies').delete().eq('id', id);
+  Future<void> delete(String id) async {
+    await sb.from('companies').delete().eq('id', id);
+    await BillingRepository().syncValue();
+  }
 
   Future<List<Profile>> staff(String companyId) async {
     final rows = await sb

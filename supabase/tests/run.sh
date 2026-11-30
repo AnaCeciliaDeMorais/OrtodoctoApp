@@ -16,3 +16,7 @@ $P -d ortotest -f ../migrations/20261130000000_duvidas_conversa.sql
 $P -d ortotest -f test_duvidas_conversa.sql
 $P -d ortotest -f ../migrations/20261130000000_duvidas_conversa.sql
 $P -d ortotest -c "select public.t_count(\$\$select 1 from question_messages\$\$, 4)"
+$P -d ortotest -f ../migrations/20261130000001_etiquetas_de_agendamento.sql
+$P -d ortotest -f ../migrations/20261201000000_assinatura.sql
+$P -d ortotest -f test_assinatura.sql
+$P -d ortotest -f ../migrations/20261201000000_assinatura.sql

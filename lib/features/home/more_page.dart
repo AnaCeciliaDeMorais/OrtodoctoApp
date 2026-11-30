@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../app/session.dart';
 import '../../core/theme.dart';
 import '../approvals/approvals_page.dart';
+import '../billing/subscribers_page.dart';
+import '../billing/subscription_page.dart';
 import '../client/client_data_page.dart';
 import '../companies/clinic_days_page.dart';
 import '../companies/companies_page.dart';
@@ -30,6 +32,12 @@ class MorePage extends StatelessWidget {
             () => open(const CompaniesPage())),
         _item(Icons.event_available_outlined, 'Dias de atendimento', 'Quando a agenda fica aberta',
             () => open(const ClinicDaysPage())),
+        if (billingUiAvailable && session.subscription != null)
+          _item(Icons.workspace_premium_outlined, 'Assinatura', session.subscription!.statusLabel,
+              () => open(const SubscriptionPage())),
+        if (session.platformAdmin)
+          _item(Icons.admin_panel_settings_outlined, 'Clínicas assinantes',
+              'Administração da Multi Enterprise', () => open(const SubscribersPage())),
       ],
       if (session.isManager)
         _item(Icons.label_outline, 'Etiquetas de agendamento', 'Adicionar, renomear e excluir',

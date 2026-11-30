@@ -48,7 +48,7 @@ lib/
     profile/      perfil
 supabase/
   migrations/     esquema completo do banco (um arquivo)
-  functions/      admin-users (cria/remove logins)
+  functions/      admin-users (cria/remove logins), billing e billing-webhook (assinatura do app pelo Asaas)
   tests/          testes das regras de acesso num Postgres local
 test/             testes das regras do app
 ```
@@ -59,7 +59,7 @@ test/             testes das regras do app
 
 1. Crie um projeto em https://supabase.com (grátis) e anote a **URL** e a **chave publicável** (Project Settings > API).
 2. **SQL Editor** > cole `supabase/migrations/20261021000000_esquema_inicial.sql` inteiro > **Run**. Ele cria tabelas, regras de acesso (RLS ligado em tudo), funções de pagamento, relatórios, o bucket público de fotos `products` e o bucket privado `patient-files` (pasta de cada paciente).
-   Depois rode, na ordem, as atualizações da mesma pasta: `20261117000000_pagamentos_e_relatorio_vendas.sql`, `20261118000000_dados_do_paciente.sql`, `20261126000000_perfil_do_gestor.sql` (gestor e funcionário alteram o próprio nome e telefone em Meu perfil), `20261130000000_duvidas_conversa.sql` (dúvidas como conversa, com finalizar/reabrir) e `20261130000001_etiquetas_de_agendamento.sql` (etiquetas de agendamento de cada empresa, gerenciadas pelo gestor e pelos funcionários em Mais > Etiquetas de agendamento).
+   Depois rode, na ordem, as atualizações da mesma pasta: `20261117000000_pagamentos_e_relatorio_vendas.sql`, `20261118000000_dados_do_paciente.sql`, `20261126000000_perfil_do_gestor.sql` (gestor e funcionário alteram o próprio nome e telefone em Meu perfil), `20261130000000_duvidas_conversa.sql` (dúvidas como conversa, com finalizar/reabrir), `20261130000001_etiquetas_de_agendamento.sql` (etiquetas de agendamento de cada empresa, gerenciadas pelo gestor e pelos funcionários em Mais > Etiquetas de agendamento) e `20261201000000_assinatura.sql` (assinatura do app: 14 dias grátis, depois a equipe só usa com a mensalidade em dia).
 3. **Authentication > Sign In / Providers**: desligue **Allow new users to sign up** (os acessos são criados pelo app) e deixe **Confirm email** como preferir (os acessos criados pelo app já saem confirmados).
 4. **Authentication > URL Configuration**: em *Redirect URLs* adicione `br.com.ortodoctor.app://reset-password` e o endereço do site (ex.: `https://app.ortodoctor.com.br`).
 5. **Authentication > Policies/Password**: mínimo de 8 caracteres com dígitos e símbolos (o app já exige: 8+ caracteres, 1 número e 1 caractere especial).
@@ -67,14 +67,39 @@ test/             testes das regras do app
    ```
    supabase login
    supabase link --project-ref <id-do-projeto>
-   supabase secrets set OWNER_SIGNUP_CODE=<código-para-criar-gestor>
    supabase functions deploy admin-users --no-verify-jwt
+   supabase functions deploy billing --no-verify-jwt
+   supabase functions deploy billing-webhook --no-verify-jwt
    ```
    Não há integração com banco ou gateway de boletos: o boleto é gerado onde a clínica preferir e anexado como arquivo na pasta do paciente.
 
+### Assinatura do app (Asaas)
+
+O gestor cria a conta no site (aba **Gestor** > **Criar conta de gestor**, só aparece na versão web), ganha 14 dias grátis e assina em **Mais > Assinatura**. O pagamento (Pix, boleto ou cartão) é feito na fatura do Asaas. Os apps das lojas não mostram preço nem botão de pagar, para seguir as regras da Apple e do Google.
+
+1. Crie a conta da Multi Enterprise no Asaas (https://www.asaas.com) e gere a chave da API (Integrações > Chaves de API). Para testar antes, use o ambiente de testes (https://sandbox.asaas.com).
+2. Grave os segredos:
+   ```
+   supabase secrets set ASAAS_API_KEY=<chave-da-api>
+   supabase secrets set ASAAS_WEBHOOK_TOKEN=<uma-senha-longa-qualquer>
+   # só no ambiente de testes:
+   supabase secrets set ASAAS_API_URL=https://api-sandbox.asaas.com/v3
+   # preços (opcionais; padrão 60, 25, 600 e 250):
+   supabase secrets set PRICE_MONTHLY=60 PRICE_MONTHLY_EXTRA=25 PRICE_YEARLY=600 PRICE_YEARLY_EXTRA=250
+   ```
+   Se mudar os preços, mude também `Prices` em `lib/features/billing/billing_repository.dart` (é o que aparece na tela).
+3. No Asaas, **Integrações > Webhooks** > novo webhook: URL `https://<id-do-projeto>.supabase.co/functions/v1/billing-webhook`, token de autenticação = o mesmo `ASAAS_WEBHOOK_TOKEN`, eventos de **cobranças** e de **assinaturas**.
+4. Para ver o painel **Mais > Clínicas assinantes** (todos os gestores, quem paga, quem está bloqueado, liberar por cortesia ou até uma data), rode no SQL Editor com o seu e-mail de gestor:
+   ```
+   insert into platform_admins (user_id) select id from auth.users where email = 'seu-email@exemplo.com';
+   ```
+   E libere a sua própria conta por cortesia nesse painel.
+
+Regras: assinatura vencida há mais de 5 dias bloqueia chefe e funcionários no banco (não só na tela); pacientes continuam vendo os dados deles. Cada clínica a mais do mesmo gestor soma ao valor, ajustado sozinho ao criar ou excluir empresa.
+
 ### 2. Primeiro acesso
 
-1. Abra o app, aba **Gestor** > **Criar conta de gestor** e use o `OWNER_SIGNUP_CODE`.
+1. Abra o site, aba **Gestor** > **Criar conta de gestor**.
 2. Cadastre a empresa (Mais > Empresas e equipe), os funcionários e, se quiser, os dias de atendimento.
 3. Na ficha de cada cliente, **Criar acesso ao app** gera o login dele.
 
