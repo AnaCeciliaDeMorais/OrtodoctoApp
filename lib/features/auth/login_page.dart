@@ -7,6 +7,7 @@ import '../../core/supabase.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/common.dart';
 import 'owner_signup_page.dart';
+import '../billing/subscription_page.dart' show billingUiAvailable;
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -170,7 +171,8 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   TextButton(onPressed: _forgot, child: const Text('Esqueci minha senha')),
-                  if (_ownerArea)
+                  // Conta nova só pela web: lá o gestor também assina o app.
+                  if (_ownerArea && billingUiAvailable)
                     OutlinedButton.icon(
                       icon: const Icon(Icons.add_business_outlined),
                       label: const Text('Criar conta de gestor'),

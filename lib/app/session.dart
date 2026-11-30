@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/config.dart';
 import '../core/errors.dart';
 import '../core/supabase.dart';
+import '../features/billing/billing_repository.dart';
 import '../shared/models/models.dart';
 
 /// Estado do usuário logado: perfil, empresas que ele enxerga e a empresa
@@ -28,6 +29,15 @@ class AppSession extends ChangeNotifier {
   Profile? profile;
   List<Company> companies = [];
   Company? _current;
+
+  /// Assinatura do app (chefe e funcionário). Nula para cliente.
+  SubscriptionInfo? subscription;
+
+  /// Dona do Ortodoctor: vê o painel de todas as clínicas assinantes.
+  bool platformAdmin = false;
+
+  /// Equipe sem assinatura em dia: o app mostra só a tela de assinatura.
+  bool get subscriptionBlocked => isManager && subscription != null && !subscription!.access;
 
   /// Fichas do cliente logado (uma por empresa em que ele é paciente).
   List<Patient> myPatients = [];
@@ -144,7 +154,30 @@ class AppSession extends ChangeNotifier {
       return;
     }
     profile = p;
+    await refreshSubscription(notify: false);
     await refreshCompanies();
+  }
+
+  Future<void> refreshSubscription({bool notify = true}) async {
+    final p = profile;
+    if (p == null || p.role == UserRole.client) {
+      subscription = null;
+      platformAdmin = false;
+    } else {
+      final repo = BillingRepository();
+      try {
+        subscription = await repo.mine();
+      } catch (_) {
+        // Banco ainda sem a migração da assinatura: não bloqueia ninguém.
+        subscription = null;
+      }
+      try {
+        platformAdmin = p.role == UserRole.owner && await repo.isPlatformAdmin();
+      } catch (_) {
+        platformAdmin = false;
+      }
+    }
+    if (notify) notifyListeners();
   }
 
   Future<void> refreshProfile() async {
@@ -176,6 +209,8 @@ class AppSession extends ChangeNotifier {
     profile = null;
     companies = [];
     myPatients = [];
+    subscription = null;
+    platformAdmin = false;
     _current = null;
     recoveringPassword = false;
     notifyListeners();

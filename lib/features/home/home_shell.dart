@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/session.dart';
 import '../../shared/models/models.dart';
+import '../billing/subscription_page.dart';
 import '../cash/cash_page.dart';
 import '../client/client_appointments_page.dart';
 import '../client/client_home_page.dart';
@@ -53,6 +54,8 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final session = SessionScope.of(context);
+    // Assinatura vencida: a equipe só vê a tela de assinatura.
+    if (session.subscriptionBlocked) return const SubscriptionBlockedPage();
     final shell = _shell(context, session);
     // Cliente: alerta 1 hora antes da consulta, em qualquer aba.
     return session.isClient
@@ -64,10 +67,15 @@ class _HomeShellState extends State<HomeShell> {
     final dests = _destinations(session.role);
     final index = _index.clamp(0, dests.length - 1);
     // Recria a tela ao trocar de empresa para recarregar os dados.
-    final body = KeyedSubtree(
-      key: ValueKey('${dests[index].label}-${session.current?.id}'),
-      child: dests[index].page,
-    );
+    final body = Column(children: [
+      const SubscriptionBanner(),
+      Expanded(
+        child: KeyedSubtree(
+          key: ValueKey('${dests[index].label}-${session.current?.id}'),
+          child: dests[index].page,
+        ),
+      ),
+    ]);
     final wide = MediaQuery.sizeOf(context).width >= 900;
 
     if (wide) {
