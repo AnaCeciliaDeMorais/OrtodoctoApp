@@ -4,7 +4,7 @@ import '../../core/formatters.dart' as f;
 import '../../core/widgets/common.dart';
 import 'billing_repository.dart';
 
-/// Painel da dona da Multi Enterprise: todos os gestores, situação da assinatura e
+/// Painel da dona da Multi Enterprises: todos os gestores, situação da assinatura e
 /// liberação manual (cortesia ou até uma data).
 class SubscribersPage extends StatefulWidget {
   const SubscribersPage({super.key});
