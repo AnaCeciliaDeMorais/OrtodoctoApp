@@ -2,7 +2,7 @@ import '../../core/formatters.dart';
 import '../../core/functions.dart';
 import '../../core/supabase.dart';
 
-/// Situação da assinatura do app (mensalidade da clínica).
+/// Situação da assinatura do app (mensalidade da empresa).
 class SubscriptionInfo {
   SubscriptionInfo({
     required this.access,
@@ -72,7 +72,7 @@ class SubscriptionInfo {
       );
 }
 
-/// Uma linha do painel da administração (todas as clínicas assinantes).
+/// Uma linha do painel da administração (todas as empresas assinantes).
 class SubscriberRow {
   SubscriberRow(this.m);
   final Map<String, dynamic> m;

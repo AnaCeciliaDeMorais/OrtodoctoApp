@@ -497,7 +497,7 @@ class _NewChargeSheetState extends State<NewChargeSheet> {
           TextFormField(
             controller: _desc,
             autofocus: true,
-            decoration: const InputDecoration(labelText: 'Descrição', hintText: 'Ex.: Aparelho ortodôntico'),
+            decoration: const InputDecoration(labelText: 'Descrição', hintText: 'Ex.: Mensalidade do serviço'),
             validator: Validators.required,
           ),
           TextFormField(

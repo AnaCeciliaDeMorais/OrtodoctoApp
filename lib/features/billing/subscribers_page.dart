@@ -121,7 +121,7 @@ class _SubscribersPageState extends State<SubscribersPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Clínicas assinantes'),
+        title: const Text('Empresas assinantes'),
         actions: [IconButton(onPressed: _reload, icon: const Icon(Icons.refresh))],
       ),
       body: FutureBuilder<List<SubscriberRow>>(
@@ -176,7 +176,7 @@ class _SubscribersPageState extends State<SubscribersPage> {
                 title: Text(r.name.isEmpty ? r.email : r.name),
                 subtitle: Text([
                   r.email,
-                  '${r.companies} clínica(s) · ${_statusLabel(r)}',
+                  '${r.companies} empresa(s) · ${_statusLabel(r)}',
                   if (r.accessUntil != null) 'Acesso até ${f.date(r.accessUntil)}',
                   if (r.value != null)
                     '${f.money(r.value)} ${r.cycle == 'yearly' ? 'por ano' : 'por mês'}',

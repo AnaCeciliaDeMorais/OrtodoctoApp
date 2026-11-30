@@ -40,7 +40,7 @@ class MorePage extends StatelessWidget {
           _item(Icons.workspace_premium_outlined, 'Assinatura', session.subscription!.statusLabel,
               () => open(const SubscriptionPage())),
         if (session.platformAdmin)
-          _item(Icons.admin_panel_settings_outlined, 'Clínicas assinantes',
+          _item(Icons.admin_panel_settings_outlined, 'Empresas assinantes',
               'Administração da Multi Enterprises', () => open(const SubscribersPage())),
       ],
       if (session.isManager)
@@ -50,7 +50,7 @@ class MorePage extends StatelessWidget {
         _item(Icons.forum_outlined, 'Dúvidas dos clientes', 'Responder perguntas',
             () => open(const QuestionsPage())),
       if (session.isClient) ...[
-        _item(Icons.forum_outlined, 'Tirar dúvidas', 'Pergunte à clínica',
+        _item(Icons.forum_outlined, 'Tirar dúvidas', 'Pergunte à empresa',
             () => open(const QuestionsPage())),
         _item(Icons.badge_outlined, 'Meus dados', 'Telefone, senha, sair e excluir conta',
             () => open(const ClientDataPage())),

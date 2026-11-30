@@ -11,11 +11,11 @@
 --   2. Troque o e-mail na linha marcada abaixo (se usou outro) e rode este
 --      arquivo inteiro no SQL Editor do Supabase. Pode rodar de novo: ele apaga
 --      a empresa de demonstração anterior e cria outra.
---   3. Entre no app com essa conta e, na ficha "Paciente Demonstração", toque em
---      "Criar acesso" para criar o login de paciente (ex.:
---      paciente.demo.multi@gmail.com). Assim o revisor vê os dois lados.
+--   3. Entre no app com essa conta e, na ficha "Cliente Demonstração", toque em
+--      "Criar acesso" para criar o login de cliente (ex.:
+--      cliente.demo.multi@gmail.com). Assim o revisor vê os dois lados.
 --   4. Na Play Console (Conteúdo do app > Acesso ao app), informe os dois
---      logins e senhas e escreva: "Gestor: aba Gestor. Paciente: aba Paciente."
+--      logins e senhas e escreva: "Gestor: aba Gestor. Cliente: aba Empresa."
 --
 -- A conta fica com acesso por cortesia (nunca bloqueia por assinatura).
 -- =============================================================================
@@ -56,26 +56,26 @@ begin
     end if;
   end loop;
 
-  -- Pacientes fictícios
+  -- Clientes fictícios
   with ins as (
     insert into public.patients (company_id, full_name, birth_date, phone, email, notes)
     values
-      (v_company, 'Paciente Demonstração', '1990-05-12', '11988887777', null, 'Ficha de exemplo para a revisão do app.'),
+      (v_company, 'Cliente Demonstração', '1990-05-12', '11988887777', null, 'Ficha de exemplo para a revisão do app.'),
       (v_company, 'Maria Exemplo',        '1985-09-30', '11977776666', null, null),
       (v_company, 'João Teste',           '2001-02-03', '11966665555', null, null),
       (v_company, 'Ana Fictícia',         '1978-11-20', '11955554444', null, null)
     returning id, full_name
   )
-  select array_agg(id order by full_name) into v_p from ins;
-  -- ordem alfabética: 1 Ana Fictícia, 2 João Teste, 3 Maria Exemplo, 4 Paciente Demonstração
+  select array_agg(id order by full_name = 'Cliente Demonstração', full_name) into v_p from ins;
+  -- ordem: 1 Ana Fictícia, 2 João Teste, 3 Maria Exemplo, 4 Cliente Demonstração
 
-  -- Agenda: consultas passadas (atendidas) e futuras
+  -- Agenda: atendimentos passados (atendidas) e futuras
   insert into public.appointments (company_id, patient_id, starts_at, status, label)
   values
-    (v_company, v_p[4], ((v_today - 30) + time '09:00') at time zone 'America/Sao_Paulo', 'done',      'Consulta'),
+    (v_company, v_p[4], ((v_today - 30) + time '09:00') at time zone 'America/Sao_Paulo', 'done',      'Atendimento'),
     (v_company, v_p[4], ((v_today + 3)  + time '10:00') at time zone 'America/Sao_Paulo', 'scheduled', 'Manutenção'),
     (v_company, v_p[3], ((v_today + 1)  + time '09:00') at time zone 'America/Sao_Paulo', 'confirmed', 'Avaliação'),
-    (v_company, v_p[2], ((v_today + 1)  + time '14:00') at time zone 'America/Sao_Paulo', 'scheduled', 'Consulta'),
+    (v_company, v_p[2], ((v_today + 1)  + time '14:00') at time zone 'America/Sao_Paulo', 'scheduled', 'Atendimento'),
     (v_company, v_p[1], ((v_today - 7)  + time '15:30') at time zone 'America/Sao_Paulo', 'done',      'Retorno');
 
   -- Cobranças em aberto (o revisor pode testar "Receber pagamento")

@@ -71,7 +71,7 @@ class SubscriptionBlockedPage extends StatelessWidget {
                     session.isOwner
                         ? 'O acesso da equipe está pausado até a assinatura ser regularizada. '
                             'Depois disso, toque em Atualizar.'
-                        : 'O acesso da equipe está pausado. Fale com o gestor da clínica.',
+                        : 'O acesso da equipe está pausado. Fale com o gestor da empresa.',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
@@ -182,7 +182,7 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   'O acesso da sua equipe está pausado. Assine ou pague a fatura em aberto para '
-                  'liberar o app. Seus pacientes continuam com acesso aos dados deles.',
+                  'liberar o app. Seus clientes continuam com acesso aos dados deles.',
                   style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
@@ -202,7 +202,7 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
                 if (s.value != null && active)
                   Text('Plano ${s.isYearly ? 'anual' : 'mensal'}: ${f.money(s.value)}'
                       '${s.isYearly ? ' por ano' : ' por mês'}.'),
-                Text('$companies clínica(s) cadastrada(s).'),
+                Text('$companies empresa(s) cadastrada(s).'),
               ]),
             ),
           ),
@@ -227,10 +227,10 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
               ),
               const SizedBox(height: 8),
               Text(
-                'R\$ ${f.moneyInput(Prices.monthly)} por mês pela primeira clínica e '
-                'R\$ ${f.moneyInput(Prices.monthlyExtra)} por clínica a mais. '
+                'R\$ ${f.moneyInput(Prices.monthly)} por mês pela primeira empresa e '
+                'R\$ ${f.moneyInput(Prices.monthlyExtra)} por empresa a mais. '
                 'No plano anual você paga 10 meses e usa 12. '
-                'Funcionários e pacientes ilimitados.',
+                'Funcionários e clientes ilimitados.',
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 16),

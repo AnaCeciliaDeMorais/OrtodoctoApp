@@ -6,25 +6,16 @@ Appointment ap(String id, DateTime at, AppointmentStatus s) =>
     Appointment(id: id, companyId: 'c', patientId: 'p', startsAt: at, status: s);
 
 void main() {
-  test('6 meses sem estourar o mês', () {
-    expect(addMonths(DateTime(2026, 8, 31), 6), DateTime(2027, 2, 28));
-    expect(addMonths(DateTime(2026, 5, 18), 6), DateTime(2026, 11, 18));
-  });
-
-  test('retorno de prevenção usa a última consulta atendida', () {
-    final now = DateTime.now();
-    final items = [
-      ap('a', now.subtract(const Duration(days: 400)), AppointmentStatus.done),
-      ap('b', now.subtract(const Duration(days: 200)), AppointmentStatus.done),
-      ap('c', now.subtract(const Duration(days: 10)), AppointmentStatus.canceled),
-    ];
-    final p = preventionReturn(items)!;
-    expect(p.lastVisit.day, now.subtract(const Duration(days: 200)).day);
-    expect(p.isDue, isTrue);
-    expect(p.scheduled, isFalse);
-    final withNext = [...items, ap('d', now.add(const Duration(days: 3)), AppointmentStatus.scheduled)];
-    expect(preventionReturn(withNext)!.scheduled, isTrue);
-    expect(preventionReturn([items[2]]), isNull);
+  test('aviso da equipe aparece a partir da data, por 30 dias', () {
+    final today = DateTime.now();
+    final d = DateTime(today.year, today.month, today.day);
+    ClientNotice n(DateTime at) =>
+        ClientNotice(id: '1', companyId: 'c', patientId: 'p', title: 'Retorno', noticeDate: at);
+    expect(n(d).isVisibleNow, isTrue);
+    expect(n(d.add(const Duration(days: 1))).isVisibleNow, isFalse);
+    expect(n(d.add(const Duration(days: 1))).isScheduled, isTrue);
+    expect(n(d.subtract(const Duration(days: 30))).isVisibleNow, isTrue);
+    expect(n(d.subtract(const Duration(days: 31))).isVisibleNow, isFalse);
   });
 
   test('consulta dentro de 1 hora', () {

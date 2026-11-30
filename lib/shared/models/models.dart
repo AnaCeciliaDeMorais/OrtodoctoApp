@@ -213,7 +213,7 @@ enum AppointmentStatus {
 }
 
 /// Etiquetas padrão: usadas se a empresa ainda não tiver a lista no banco.
-const appointmentLabels = ['Consulta', 'Avaliação', 'Manutenção', 'Retorno', 'Urgência', 'Procedimento'];
+const appointmentLabels = ['Atendimento', 'Avaliação', 'Manutenção', 'Retorno', 'Urgência', 'Procedimento'];
 
 /// Etiqueta de agendamento da empresa (gerenciada pelo chefe e funcionários).
 class AppointmentLabel {
@@ -379,7 +379,7 @@ class Charge {
   final String? approvedBy;
   final String? approvedByName;
   final DateTime? approvedAt;
-  /// Boletos (arquivos) anexados a esta cobrança na pasta do paciente.
+  /// Boletos (arquivos) anexados a esta cobrança na pasta do cliente.
   final List<PatientFile> files;
   /// Pagamentos recebidos (vários se foi em mais de uma forma ou parcial).
   final List<ChargePayment> payments;
@@ -595,11 +595,11 @@ class Question {
   final String? answer;
   final DateTime? answeredAt;
 
-  /// Quando a clínica finalizou a dúvida (null = conversa aberta).
+  /// Quando a empresa finalizou a dúvida (null = conversa aberta).
   final DateTime? closedAt;
   final DateTime? lastMessageAt;
 
-  /// Quem escreveu por último: true = clínica, false = paciente.
+  /// Quem escreveu por último: true = empresa, false = cliente.
   final bool? lastFromClinic;
   final String? patientName;
   final String? companyName;
@@ -625,7 +625,7 @@ class Question {
   bool get answered => answer != null && answer!.trim().isNotEmpty;
   bool get closed => closedAt != null;
 
-  /// A última mensagem é da clínica (o paciente já tem resposta).
+  /// A última mensagem é da empresa (o cliente já tem resposta).
   bool get waitingPatient => lastFromClinic ?? answered;
 
   /// Data da última mensagem, para ordenar a lista.
@@ -657,7 +657,7 @@ class QuestionMessage {
       );
 }
 
-/// Arquivo na pasta do paciente (boleto ou outro documento).
+/// Arquivo na pasta do cliente (boleto ou outro documento).
 class PatientFile {
   PatientFile({
     required this.id,
@@ -704,4 +704,57 @@ class PatientFile {
 
   bool get isBoleto => kind == 'boleto';
   bool get isPdf => (contentType ?? '').contains('pdf') || fileName.toLowerCase().endsWith('.pdf');
+}
+
+/// Aviso que a equipe cria para um cliente. O cliente vê no Início do app a
+/// partir da data do aviso.
+class ClientNotice {
+  ClientNotice({
+    required this.id,
+    required this.companyId,
+    required this.patientId,
+    required this.title,
+    required this.noticeDate,
+    this.note,
+    this.companyName,
+  });
+
+  /// Quantos dias o aviso continua no Início do cliente depois da data.
+  static const visibleDays = 30;
+
+  final String id;
+  final String companyId;
+  final String patientId;
+  final String title;
+  final DateTime noticeDate;
+  final String? note;
+  final String? companyName;
+
+  factory ClientNotice.fromMap(Map<String, dynamic> m) => ClientNotice(
+        id: m['id'] as String,
+        companyId: m['company_id'] as String,
+        patientId: m['patient_id'] as String,
+        title: m['title'] as String,
+        noticeDate: DateTime.parse(m['notice_date'] as String),
+        note: m['note'] as String?,
+        companyName: (m['companies'] as Map?)?['name'] as String?,
+      );
+
+  Map<String, dynamic> toMap() => {
+        'company_id': companyId,
+        'patient_id': patientId,
+        'title': title.trim(),
+        'notice_date': isoDate(noticeDate),
+        'note': (note ?? '').trim().isEmpty ? null : note!.trim(),
+      };
+
+  /// Ainda vai aparecer para o cliente (data no futuro).
+  bool get isScheduled => dayOnly(noticeDate).isAfter(dayOnly(DateTime.now()));
+
+  /// Aparece hoje no Início do cliente.
+  bool get isVisibleNow {
+    final today = dayOnly(DateTime.now());
+    final day = dayOnly(noticeDate);
+    return !day.isAfter(today) && today.difference(day).inDays <= visibleDays;
+  }
 }

@@ -44,7 +44,7 @@ class _HomeShellState extends State<HomeShell> {
           ],
         UserRole.client => const [
             _Dest('Início', Icons.home_outlined, Icons.home, ClientHomePage()),
-            _Dest('Consultas', Icons.event_outlined, Icons.event, ClientAppointmentsPage()),
+            _Dest('Atendimentos', Icons.event_outlined, Icons.event, ClientAppointmentsPage()),
             _Dest('Pagamentos', Icons.receipt_long_outlined, Icons.receipt_long, ClientPaymentsPage()),
             _Dest('Produtos', Icons.storefront_outlined, Icons.storefront, ProductsPage()),
             _Dest('Mais', Icons.menu, Icons.menu, MorePage()),
@@ -87,7 +87,7 @@ class _HomeShellState extends State<HomeShell> {
             labelType: NavigationRailLabelType.all,
             leading: Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Icon(Icons.medical_services_outlined,
+              child: Icon(Icons.folder_outlined,
                   color: Theme.of(context).colorScheme.primary, size: 32),
             ),
             destinations: [

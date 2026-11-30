@@ -14,6 +14,8 @@ select public.t_count($$select 1 from patients p join companies c on c.id = p.co
 select public.t_count($$select 1 from appointments a join companies c on c.id = a.company_id where c.owner_id = '00000000-0000-0000-0000-0000000000e1'$$, 5);
 select public.t_count($$select 1 from charges a join companies c on c.id = a.company_id where c.owner_id = '00000000-0000-0000-0000-0000000000e1'$$, 5);
 select public.t_count($$select 1 from subscriptions where owner_id = '00000000-0000-0000-0000-0000000000e1' and status = 'free'$$, 1);
+select public.t_count($$select 1 from appointments a join patients p on p.id = a.patient_id where p.full_name = 'Cliente Demonstração'$$, 2);
+select public.t_count($$select 1 from charges a join patients p on p.id = a.patient_id where p.full_name = 'Cliente Demonstração'$$, 3);
 select public.t_count($$select 1 from appointment_labels l join companies c on c.id = l.company_id where c.owner_id = '00000000-0000-0000-0000-0000000000e1'$$, 6);
 
 -- Exclusão do gestor: funcionário com caixa na empresa, depois apaga empresas e login

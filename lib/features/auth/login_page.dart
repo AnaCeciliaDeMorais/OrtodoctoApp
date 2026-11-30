@@ -115,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                       ButtonSegment(
                           value: false,
                           icon: Icon(Icons.people_outline),
-                          label: Text('Clínica')),
+                          label: Text('Empresa')),
                       ButtonSegment(
                           value: true,
                           icon: Icon(Icons.business_center_outlined),

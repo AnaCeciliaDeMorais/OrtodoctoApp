@@ -5,11 +5,9 @@ import 'package:flutter/material.dart';
 import '../../core/formatters.dart' as f;
 import '../../shared/models/models.dart';
 
-/// Regras dos avisos do paciente, usadas no Início, em Consultas e no alerta
-/// que aparece 1 hora antes da consulta.
-
-/// Intervalo do retorno de prevenção, contado a partir da última consulta.
-const preventionMonths = 6;
+/// Regras dos avisos do cliente, usadas no Início, em Consultas e no alerta
+/// que aparece 1 hora antes do atendimento. O retorno periódico não é mais
+/// automático: a equipe cria avisos na ficha do cliente (aba Avisos).
 
 /// Consultas ainda por acontecer (agendadas ou confirmadas), da mais próxima
 /// para a mais distante.
@@ -28,52 +26,6 @@ List<Appointment> startingWithinAnHour(List<Appointment> items, [DateTime? now])
   final n = now ?? DateTime.now();
   final limit = n.add(const Duration(hours: 1));
   return upcomingAppointments(items, n).where((a) => !a.startsAt.isAfter(limit)).toList();
-}
-
-/// Última consulta realizada (status "Atendido").
-Appointment? lastDoneAppointment(List<Appointment> items) {
-  final now = DateTime.now();
-  Appointment? last;
-  for (final a in items) {
-    if (a.status != AppointmentStatus.done || a.startsAt.isAfter(now)) continue;
-    if (last == null || a.startsAt.isAfter(last.startsAt)) last = a;
-  }
-  return last;
-}
-
-/// Soma meses sem estourar o fim do mês (31/08 + 6 meses = 28/02).
-DateTime addMonths(DateTime d, int months) {
-  final y = d.year + (d.month - 1 + months) ~/ 12;
-  final m = (d.month - 1 + months) % 12 + 1;
-  final lastDay = DateTime(y, m + 1, 0).day;
-  return DateTime(y, m, d.day > lastDay ? lastDay : d.day);
-}
-
-class PreventionReturn {
-  PreventionReturn(this.lastVisit, this.dueDate, this.scheduled);
-
-  /// Dia da última consulta realizada.
-  final DateTime lastVisit;
-
-  /// Dia em que vence o retorno (6 meses depois da última consulta).
-  final DateTime dueDate;
-
-  /// Já existe consulta marcada depois da última realizada.
-  final bool scheduled;
-
-  int get daysLeft => dueDate.difference(f.dayOnly(DateTime.now())).inDays;
-  bool get isDue => daysLeft <= 0;
-}
-
-PreventionReturn? preventionReturn(List<Appointment> items) {
-  final last = lastDoneAppointment(items);
-  if (last == null) return null;
-  final day = f.dayOnly(last.startsAt);
-  return PreventionReturn(
-    day,
-    addMonths(day, preventionMonths),
-    upcomingAppointments(items).isNotEmpty,
-  );
 }
 
 /// Fichas cujo aniversário é hoje (29/02 comemora em 28/02 nos anos comuns).
@@ -183,7 +135,7 @@ class _AppointmentAlertWatcherState extends State<AppointmentAlertWatcher> {
           const Icon(Icons.alarm, color: Colors.white),
           const SizedBox(width: 12),
           Expanded(
-            child: Text('Lembrete: sua consulta começa ${minutesUntil(a.startsAt)}, '
+            child: Text('Lembrete: seu atendimento começa ${minutesUntil(a.startsAt)}, '
                 'às ${f.time(a.startsAt)}.'),
           ),
         ]),

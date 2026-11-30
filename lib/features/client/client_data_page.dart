@@ -8,8 +8,8 @@ import '../account/delete_account_page.dart';
 import '../account/legal_links.dart';
 import '../auth/new_password_page.dart';
 
-/// Meus dados do cliente. O paciente só altera o telefone e a senha;
-/// o resto do cadastro é alterado pela clínica (garantido também no banco).
+/// Meus dados do cliente. O cliente só altera o telefone e a senha;
+/// o resto do cadastro é alterado pela empresa (garantido também no banco).
 class ClientDataPage extends StatefulWidget {
   const ClientDataPage({super.key});
 
@@ -116,7 +116,7 @@ class _ClientDataPageState extends State<ClientDataPage> {
                   _row('Endereço', p.address),
                   const Padding(
                     padding: EdgeInsets.all(12),
-                    child: Text('Para corrigir estes dados, fale com a clínica.', style: TextStyle(fontSize: 12)),
+                    child: Text('Para corrigir estes dados, fale com a empresa.', style: TextStyle(fontSize: 12)),
                   ),
                 ]),
               ),

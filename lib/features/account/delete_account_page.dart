@@ -58,8 +58,8 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
     if (session.isOwner) {
       what = [
         'Seu login e seus dados pessoais.',
-        'TODAS as suas empresas e tudo o que está nelas: pacientes, agenda, cobranças, caixa, produtos, dúvidas e arquivos.',
-        'Os logins dos seus funcionários e dos pacientes que só são atendidos nas suas empresas.',
+        'TODAS as suas empresas e tudo o que está nelas: clientes, agenda, cobranças, caixa, produtos, dúvidas e arquivos.',
+        'Os logins dos seus funcionários e dos clientes que só são atendidos nas suas empresas.',
         'A assinatura do app é cancelada.',
       ];
     } else if (session.isStaff) {
@@ -70,7 +70,7 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
     } else {
       what = [
         'Seu login no app e seu acesso às suas informações.',
-        'Sua ficha, consultas e pagamentos continuam com a empresa, que é a responsável pelo seu prontuário e precisa guardá-lo por lei. Para apagar a ficha, fale com a empresa.',
+        'Sua ficha, atendimentos e pagamentos continuam com a empresa, que é a responsável pelo seu histórico e precisa guardá-lo por lei. Para apagar a ficha, fale com a empresa.',
       ];
     }
 
