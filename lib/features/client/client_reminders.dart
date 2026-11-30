@@ -6,10 +6,8 @@ import '../../core/formatters.dart' as f;
 import '../../shared/models/models.dart';
 
 /// Regras dos avisos do cliente, usadas no Início, em Consultas e no alerta
-/// que aparece 1 hora antes da consulta.
-
-/// Intervalo do retorno de prevenção, contado a partir da última consulta.
-const preventionMonths = 6;
+/// que aparece 1 hora antes do atendimento. O retorno periódico não é mais
+/// automático: a equipe cria avisos na ficha do cliente (aba Avisos).
 
 /// Consultas ainda por acontecer (agendadas ou confirmadas), da mais próxima
 /// para a mais distante.

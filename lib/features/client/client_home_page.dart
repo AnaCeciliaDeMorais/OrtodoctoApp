@@ -23,8 +23,8 @@ class _HomeData {
   final List<ClientNotice> notices;
 }
 
-/// Início do cliente: avisos (consulta em 1 hora, aniversário, avisos criados
-/// pela equipe, promoções, vencimentos) e destaques.
+/// Início do cliente: avisos (atendimento em 1 hora, aniversário, avisos
+/// criados pela equipe, promoções, vencimentos) e destaques.
 class ClientHomePage extends StatefulWidget {
   const ClientHomePage({super.key});
 
@@ -126,10 +126,12 @@ class _ClientHomePageState extends State<ClientHomePage> {
                       NoticeCard(
                         icon: Icons.campaign_outlined,
                         color: Colors.teal,
-                        highlight: true,
-                        title: 'Hora do seu retorno periódico',
-                        subtitle: 'Seu último atendimento foi em ${f.date(prevention.lastVisit)}. '
-                            'Fale com a empresa para agendar.',
+                        highlight: f.dayOnly(n.noticeDate) == today,
+                        title: n.title,
+                        subtitle: [
+                          if (n.note != null) n.note!,
+                          [f.date(n.noticeDate), if (several && n.companyName != null) n.companyName!].join(' · '),
+                        ].join('\n'),
                       ),
                     for (final p in promos)
                       NoticeCard(
