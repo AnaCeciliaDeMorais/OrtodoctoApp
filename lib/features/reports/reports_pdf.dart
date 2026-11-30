@@ -31,7 +31,7 @@ Future<void> exportReportsPdf({
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.all(28),
     header: (_) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-      pw.Text('Ortodoctor — Relatório gerencial', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+      pw.Text('Multi Enterprise — Relatório gerencial', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
       pw.Text('$companyLabel · $period'),
       pw.Text('Gerado em ${f.dateTime(DateTime.now())}', style: const pw.TextStyle(fontSize: 9)),
     ]),
@@ -103,5 +103,5 @@ Future<void> exportReportsPdf({
     ],
   ));
 
-  await Printing.sharePdf(bytes: await doc.save(), filename: 'relatorio-ortodoctor.pdf');
+  await Printing.sharePdf(bytes: await doc.save(), filename: 'relatorio-multi-enterprise.pdf');
 }

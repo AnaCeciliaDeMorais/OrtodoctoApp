@@ -1,4 +1,4 @@
-# Ortodoctor v3
+# Multi Enterprise (antigo Ortodoctor) v3
 
 App e site (Flutter: Android, iOS e web) para clínicas com várias empresas, refeito do zero em 21/10/2026.
 Backend: Supabase (Postgres + Auth + Storage + Edge Functions).

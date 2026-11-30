@@ -52,7 +52,7 @@ class SubscriptionInfo {
         'active' => 'Ativa',
         'overdue' => access ? 'Pagamento pendente' : 'Vencida',
         'canceled' => access ? 'Cancelada (vale até o fim do período pago)' : 'Cancelada',
-        'free' => 'Acesso liberado pela Ortodoctor',
+        'free' => 'Acesso liberado pela Multi Enterprise',
         _ => access ? 'Ativa' : 'Vencida',
       };
 

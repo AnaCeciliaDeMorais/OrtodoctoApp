@@ -96,9 +96,15 @@ class _LoginPageState extends State<LoginPage> {
               child: Form(
                 key: _form,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Icon(Icons.medical_services_outlined, size: 56, color: scheme.primary),
+                  Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Image.asset('assets/marca/icone.png',
+                          width: 96, height: 96, semanticLabel: 'Logo Multi Enterprise'),
+                    ),
+                  ),
                   const SizedBox(height: 8),
-                  Text('Ortodoctor',
+                  Text('Multi Enterprise',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.bold, color: scheme.primary)),

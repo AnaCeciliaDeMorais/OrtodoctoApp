@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
-echo === Gerando o site do Ortodoctor (pode levar alguns minutos) ===
+echo === Gerando o site da Multi Enterprise (pode levar alguns minutos) ===
 echo.
 call flutter pub get || goto erro
 call flutter build web --release || goto erro

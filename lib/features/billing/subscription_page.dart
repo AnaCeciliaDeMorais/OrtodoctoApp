@@ -269,7 +269,7 @@ class _SubscriptionPanelState extends State<SubscriptionPanel> {
           if (!billingUiAvailable && !s.isFree) ...[
             const SizedBox(height: 16),
             Text(
-              'A assinatura é gerenciada na versão web do Ortodoctor.',
+              'A assinatura é gerenciada na versão web da Multi Enterprise.',
               style: theme.textTheme.bodySmall,
             ),
           ],
