@@ -77,7 +77,7 @@ test/             testes das regras do app
 
 O gestor cria a conta no site (aba **Gestor** > **Criar conta de gestor**, só aparece na versão web), ganha 14 dias grátis e assina em **Mais > Assinatura**. O pagamento (Pix, boleto ou cartão) é feito na fatura do Asaas. Os apps das lojas não mostram preço nem botão de pagar, para seguir as regras da Apple e do Google.
 
-1. Crie a conta da Multi Enterprise no Asaas (https://www.asaas.com) e gere a chave da API (Integrações > Chaves de API). Para testar antes, use o ambiente de testes (https://sandbox.asaas.com).
+1. Crie a conta da Multi Enterprises no Asaas (https://www.asaas.com) e gere a chave da API (Integrações > Chaves de API). Para testar antes, use o ambiente de testes (https://sandbox.asaas.com).
 2. Grave os segredos:
    ```
    supabase secrets set ASAAS_API_KEY=<chave-da-api>
