@@ -23,7 +23,7 @@ Conta de chefe só entra pela aba Gestor, e as outras só pela aba Clínica.
 - **Caixa**: entradas e saídas por mês, PDF. Funcionário vê só o dele; chefe filtra por empresa (ou todas) e por pessoa.
 - **Relatórios** (chefe): faturamento por mês, inadimplência, atendimentos por período e caixa por funcionário; uma empresa ou todas; PDF.
 - **Produtos e promoções**: foto (galeria/câmera), preço, preço promocional com data limite, "fixar no topo"; promoções e fixados aparecem em destaque (carrossel e selo com % de desconto).
-- **Dúvidas**: cliente pergunta, equipe responde.
+- **Dúvidas**: cliente pergunta e a dúvida vira uma conversa com a clínica (tocar na dúvida abre as mensagens e a situação: aguardando resposta, respondida ou finalizada). A equipe finaliza a dúvida quando terminar e pode reabrir.
 - **Perfil**: nome, telefone, alterar senha, tema claro/escuro, sair. "Esqueci minha senha" com link que abre o app.
 
 ## Estrutura
@@ -59,7 +59,7 @@ test/             testes das regras do app
 
 1. Crie um projeto em https://supabase.com (grátis) e anote a **URL** e a **chave publicável** (Project Settings > API).
 2. **SQL Editor** > cole `supabase/migrations/20261021000000_esquema_inicial.sql` inteiro > **Run**. Ele cria tabelas, regras de acesso (RLS ligado em tudo), funções de pagamento, relatórios, o bucket público de fotos `products` e o bucket privado `patient-files` (pasta de cada paciente).
-   Depois rode, na ordem, as atualizações da mesma pasta: `20261117000000_pagamentos_e_relatorio_vendas.sql`, `20261118000000_dados_do_paciente.sql` e `20261126000000_perfil_do_gestor.sql` (gestor e funcionário alteram o próprio nome e telefone em Meu perfil).
+   Depois rode, na ordem, as atualizações da mesma pasta: `20261117000000_pagamentos_e_relatorio_vendas.sql`, `20261118000000_dados_do_paciente.sql` `20261126000000_perfil_do_gestor.sql` (gestor e funcionário alteram o próprio nome e telefone em Meu perfil) e `20261130000000_duvidas_conversa.sql` (dúvidas como conversa, com finalizar/reabrir).
 3. **Authentication > Sign In / Providers**: desligue **Allow new users to sign up** (os acessos são criados pelo app) e deixe **Confirm email** como preferir (os acessos criados pelo app já saem confirmados).
 4. **Authentication > URL Configuration**: em *Redirect URLs* adicione `br.com.ortodoctor.app://reset-password` e o endereço do site (ex.: `https://app.ortodoctor.com.br`).
 5. **Authentication > Policies/Password**: mínimo de 8 caracteres com dígitos e símbolos (o app já exige: 8+ caracteres, 1 número e 1 caractere especial).

@@ -12,3 +12,7 @@ $P -d ortotest -f test_pagamentos.sql
 $P -d ortotest -f ../migrations/20261118000000_dados_do_paciente.sql
 $P -d ortotest -f ../migrations/20261126000000_perfil_do_gestor.sql
 $P -d ortotest -f test_perfil_gestor.sql
+$P -d ortotest -f ../migrations/20261130000000_duvidas_conversa.sql
+$P -d ortotest -f test_duvidas_conversa.sql
+$P -d ortotest -f ../migrations/20261130000000_duvidas_conversa.sql
+$P -d ortotest -c "select public.t_count(\$\$select 1 from question_messages\$\$, 4)"

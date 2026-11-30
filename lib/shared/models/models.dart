@@ -558,8 +558,12 @@ class Question {
     required this.patientId,
     required this.message,
     required this.createdAt,
+    this.authorId,
     this.answer,
     this.answeredAt,
+    this.closedAt,
+    this.lastMessageAt,
+    this.lastFromClinic,
     this.patientName,
     this.companyName,
   });
@@ -567,26 +571,72 @@ class Question {
   final String id;
   final String companyId;
   final String patientId;
+  final String? authorId;
   final String message;
   final DateTime createdAt;
   final String? answer;
   final DateTime? answeredAt;
+
+  /// Quando a clínica finalizou a dúvida (null = conversa aberta).
+  final DateTime? closedAt;
+  final DateTime? lastMessageAt;
+
+  /// Quem escreveu por último: true = clínica, false = paciente.
+  final bool? lastFromClinic;
   final String? patientName;
   final String? companyName;
+
+  static DateTime? _dt(Object? v) => v == null ? null : DateTime.parse(v as String).toLocal();
 
   factory Question.fromMap(Map<String, dynamic> m) => Question(
         id: m['id'] as String,
         companyId: m['company_id'] as String,
         patientId: m['patient_id'] as String,
+        authorId: m['author_id'] as String?,
         message: m['message'] as String,
         createdAt: DateTime.parse(m['created_at'] as String).toLocal(),
         answer: m['answer'] as String?,
-        answeredAt: m['answered_at'] == null ? null : DateTime.parse(m['answered_at'] as String).toLocal(),
+        answeredAt: _dt(m['answered_at']),
+        closedAt: _dt(m['closed_at']),
+        lastMessageAt: _dt(m['last_message_at']),
+        lastFromClinic: m['last_from_clinic'] as bool?,
         patientName: (m['patients'] as Map<String, dynamic>?)?['full_name'] as String?,
         companyName: (m['companies'] as Map<String, dynamic>?)?['name'] as String?,
       );
 
   bool get answered => answer != null && answer!.trim().isNotEmpty;
+  bool get closed => closedAt != null;
+
+  /// A última mensagem é da clínica (o paciente já tem resposta).
+  bool get waitingPatient => lastFromClinic ?? answered;
+
+  /// Data da última mensagem, para ordenar a lista.
+  DateTime get lastActivity => lastMessageAt ?? answeredAt ?? createdAt;
+}
+
+/// Mensagem da conversa de uma dúvida (a primeira é a própria pergunta).
+class QuestionMessage {
+  QuestionMessage({
+    required this.id,
+    required this.body,
+    required this.fromClinic,
+    required this.createdAt,
+    this.authorName,
+  });
+
+  final String id;
+  final String body;
+  final bool fromClinic;
+  final DateTime createdAt;
+  final String? authorName;
+
+  factory QuestionMessage.fromMap(Map<String, dynamic> m) => QuestionMessage(
+        id: m['id'] as String,
+        body: m['body'] as String,
+        fromClinic: m['from_clinic'] as bool,
+        createdAt: DateTime.parse(m['created_at'] as String).toLocal(),
+        authorName: (m['profiles'] as Map<String, dynamic>?)?['full_name'] as String?,
+      );
 }
 
 /// Arquivo na pasta do paciente (boleto ou outro documento).
