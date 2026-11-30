@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Conta de demonstração para a revisão da Google Play (e da App Store)
 --
--- O revisor do Google precisa entrar no app. Este script prepara uma clínica
+-- O revisor do Google precisa entrar no app. Este script prepara uma empresa
 -- de exemplo, com dados FICTÍCIOS, para a conta de gestor que você criar.
 --
 -- Passo a passo:
@@ -10,7 +10,7 @@
 --      forte. Use um e-mail que você consiga abrir.
 --   2. Troque o e-mail na linha marcada abaixo (se usou outro) e rode este
 --      arquivo inteiro no SQL Editor do Supabase. Pode rodar de novo: ele apaga
---      a clínica de demonstração anterior e cria outra.
+--      a empresa de demonstração anterior e cria outra.
 --   3. Entre no app com essa conta e, na ficha "Paciente Demonstração", toque em
 --      "Criar acesso" para criar o login de paciente (ex.:
 --      paciente.demo.multi@gmail.com). Assim o revisor vê os dois lados.
@@ -41,10 +41,10 @@ begin
   on conflict (owner_id) do update set status = 'free', note = 'Conta de revisão das lojas';
 
   -- Recomeça do zero
-  delete from public.companies where owner_id = v_owner and name = 'Clínica Demonstração';
+  delete from public.companies where owner_id = v_owner and name = 'Empresa Demonstração';
 
   insert into public.companies (owner_id, name, phone, email, address)
-  values (v_owner, 'Clínica Demonstração', '11999990000', v_email, 'Rua Exemplo, 100 - São Paulo/SP')
+  values (v_owner, 'Empresa Demonstração', '11999990000', v_email, 'Rua Exemplo, 100 - São Paulo/SP')
   returning id into v_company;
 
   -- Dias de atendimento: dias úteis dos próximos 60 dias
@@ -97,5 +97,5 @@ begin
     (v_company, 'Kit de higiene', 'Escova, fio e enxaguante.', 'Produtos', 59.90, null, null, false, false),
     (v_company, 'Manutenção mensal', 'Manutenção do aparelho.', 'Ortodontia', 150.00, null, null, false, false);
 
-  raise notice 'Clínica Demonstração criada para %', v_email;
+  raise notice 'Empresa Demonstração criada para %', v_email;
 end $$;

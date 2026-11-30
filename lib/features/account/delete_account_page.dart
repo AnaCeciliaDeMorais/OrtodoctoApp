@@ -65,12 +65,12 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
     } else if (session.isStaff) {
       what = [
         'Seu login e seus dados pessoais (nome, e-mail e telefone).',
-        'Os lançamentos de caixa que você fez continuam com a clínica, sem o seu nome, porque ela precisa guardar o histórico financeiro.',
+        'Os lançamentos de caixa que você fez continuam com a empresa, sem o seu nome, porque ela precisa guardar o histórico financeiro.',
       ];
     } else {
       what = [
         'Seu login no app e seu acesso às suas informações.',
-        'Sua ficha, consultas e pagamentos continuam com a clínica, que é a responsável pelo seu prontuário e precisa guardá-lo por lei. Para apagar a ficha, fale com a clínica.',
+        'Sua ficha, consultas e pagamentos continuam com a empresa, que é a responsável pelo seu prontuário e precisa guardá-lo por lei. Para apagar a ficha, fale com a empresa.',
       ];
     }
 

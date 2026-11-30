@@ -227,9 +227,9 @@ async function removeClientAccess(req: Request, body: Body) {
 
 // ---------------------------------------------------------------------------
 // Excluir a própria conta
-//   paciente     : desliga o login das fichas e apaga o login. A ficha clínica
-//                  continua com a clínica (ela é a responsável pelos dados).
-//   funcionário  : apaga o login. Se ele tem lançamentos no caixa (que a clínica
+//   paciente     : desliga o login das fichas e apaga o login. A ficha do paciente
+//                  continua com a empresa (ela é a responsável pelos dados).
+//   funcionário  : apaga o login. Se ele tem lançamentos no caixa (que a empresa
 //                  precisa guardar), o login é bloqueado e os dados pessoais
 //                  (nome, e-mail, telefone) são apagados do perfil.
 //   gestor       : cancela a assinatura e apaga TUDO: empresas, fichas, agenda,
@@ -330,7 +330,7 @@ async function deleteOwnerData(ownerId: string) {
   for (const id of clientIds) {
     const { count } = await admin
       .from("patients").select("id", { count: "exact", head: true }).eq("user_id", id);
-    if ((count ?? 0) > 0) continue; // paciente também é de outra clínica
+    if ((count ?? 0) > 0) continue; // paciente também é de outra empresa
     const { error: e } = await admin.auth.admin.deleteUser(id);
     if (e) console.error("delete_my_account: paciente", id, e);
   }

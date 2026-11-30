@@ -5,7 +5,7 @@ Copie e cole estas respostas ao preencher a Play Console. Onde estiver [entre co
 ## 1. Página da loja (Presença na loja > Página principal da loja)
 
 - **Nome do app:** Multi Enterprises
-- **Descrição curta (até 80 caracteres):** Agenda, caixa, pacientes e cobranças da sua clínica em um só app.
+- **Descrição curta (até 80 caracteres):** Agenda, caixa, pacientes e cobranças da sua empresa em um só app.
 - **Ícone (512×512):** `docs/play-store/icone-loja-512.png`
 - **Gráfico de destaque (1024×500):** `docs/play-store/faixa-destaque-1024x500.png`
 - **Capturas de tela do celular:** no mínimo 2 (recomendado 4 a 8), tiradas do app no celular. Sugestão: login, agenda do dia, ficha do paciente, caixa, tela inicial do paciente.
@@ -15,7 +15,7 @@ Copie e cole estas respostas ao preencher a Play Console. Onde estiver [entre co
 
 **Descrição completa:**
 
-> O Multi Enterprises organiza o dia a dia da sua clínica no celular e no computador.
+> O Multi Enterprises organiza o dia a dia da sua empresa no celular e no computador.
 >
 > PARA A CLÍNICA
 > • Agenda por dia, com etiquetas (consulta, avaliação, manutenção, retorno e outras) e limite de pacientes por horário.
@@ -28,10 +28,10 @@ Copie e cole estas respostas ao preencher a Play Console. Onde estiver [entre co
 > PARA O PACIENTE
 > • Próximas consultas e lembretes de retorno.
 > • Cobranças em aberto e boletos para baixar.
-> • Promoções da clínica.
-> • Conversa com a clínica para tirar dúvidas.
+> • Promoções da empresa.
+> • Conversa com a empresa para tirar dúvidas.
 >
-> O acesso do paciente é criado pela clínica. Os dados de cada clínica ficam separados e protegidos.
+> O acesso do paciente é criado pela empresa. Os dados de cada empresa ficam separados e protegidos.
 
 ## 2. Conteúdo do app (Política > Conteúdo do app)
 
@@ -45,7 +45,7 @@ Marque **"Todas ou algumas funcionalidades estão restritas"** e adicione as ins
 - **Paciente:** e-mail `[E-MAIL DO PACIENTE DEMO]`, senha `[SENHA]`. Na tela inicial, use a aba **Paciente**.
 - Observação: "Contas de demonstração com dados fictícios. Não há verificação em duas etapas."
 
-A clínica de demonstração é criada pelo arquivo `supabase/extras/conta_revisao_google.sql` (o passo a passo está no começo dele).
+A empresa de demonstração é criada pelo arquivo `supabase/extras/conta_revisao_google.sql` (o passo a passo está no começo dele).
 
 ### Anúncios
 **Não**, o app não contém anúncios.
@@ -53,7 +53,7 @@ A clínica de demonstração é criada pelo arquivo `supabase/extras/conta_revis
 ### Classificação do conteúdo
 - Categoria: **Utilitário, produtividade, comunicação ou outro**.
 - Violência, sexo, linguagem, drogas, jogos de azar: **Não** para tudo.
-- Os usuários podem interagir ou trocar informações? **Sim** (o paciente conversa com a clínica pela tela de Dúvidas).
+- Os usuários podem interagir ou trocar informações? **Sim** (o paciente conversa com a empresa pela tela de Dúvidas).
 - Compartilha a localização? **Não**. Permite compras de produtos digitais? **Não**.
 - Resultado esperado: **Livre / Todos**.
 
@@ -62,10 +62,10 @@ A clínica de demonstração é criada pelo arquivo `supabase/extras/conta_revis
 - O app não é direcionado a crianças.
 
 ### Apps de saúde
-O app trata dados de atendimento de pacientes. Marque a opção sobre **gestão de serviços de saúde / agendamento e prontuário** (a mais próxima de "gerenciamento de clínica"). Ele **não** é um dispositivo médico e não faz diagnóstico.
+O app trata dados de atendimento de pacientes. Marque a opção sobre **gestão de serviços de saúde / agendamento e prontuário** (a mais próxima de "gerenciamento de empresa ou empresa"). Ele **não** é um dispositivo médico e não faz diagnóstico.
 
 ### Recursos financeiros
-Marque **"Meu app não oferece recursos financeiros"**. A clínica só registra cobranças dos próprios pacientes; o app não empresta, não investe e não processa pagamento.
+Marque **"Meu app não oferece recursos financeiros"**. A empresa só registra cobranças dos próprios pacientes; o app não empresta, não investe e não processa pagamento.
 
 ### App governamental
 **Não**.
