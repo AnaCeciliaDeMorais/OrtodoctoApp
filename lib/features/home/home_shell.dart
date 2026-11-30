@@ -87,7 +87,7 @@ class _HomeShellState extends State<HomeShell> {
             labelType: NavigationRailLabelType.all,
             leading: Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Icon(Icons.medical_services_outlined,
+              child: Icon(Icons.folder_outlined,
                   color: Theme.of(context).colorScheme.primary, size: 32),
             ),
             destinations: [
