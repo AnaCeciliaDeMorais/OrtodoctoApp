@@ -111,7 +111,7 @@ class AppSession extends ChangeNotifier {
       }
       if (ownerArea && p.role != UserRole.owner) {
         await sb.auth.signOut();
-        throw AppException('Esta conta não é de gestor. Use a aba "Clínica".');
+        throw AppException('Esta conta não é de gestor. Use a aba "Empresa".');
       }
       if (!ownerArea && p.role == UserRole.owner) {
         await sb.auth.signOut();
