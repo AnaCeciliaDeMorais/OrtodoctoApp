@@ -11,7 +11,7 @@ import '../../core/widgets/common.dart';
 import '../../shared/models/models.dart';
 import 'patients_repository.dart';
 
-/// Abre o arquivo da pasta do paciente (link temporário do Storage).
+/// Abre o arquivo da pasta do cliente (link temporário do Storage).
 Future<void> openPatientFile(BuildContext context, PatientFile file) async {
   try {
     final url = await PatientFilesRepository().signedUrl(file);
@@ -54,7 +54,7 @@ class PatientFileTile extends StatelessWidget {
 
 /// Pergunta e remove um arquivo da pasta. Devolve true se removeu.
 Future<bool> deletePatientFile(BuildContext context, PatientFile file) async {
-  if (!await confirm(context, 'Remover arquivo', 'Remover "${file.title}" da pasta do paciente?',
+  if (!await confirm(context, 'Remover arquivo', 'Remover "${file.title}" da pasta do cliente?',
       ok: 'Remover', danger: true)) {
     return false;
   }
@@ -62,7 +62,7 @@ Future<bool> deletePatientFile(BuildContext context, PatientFile file) async {
   return runGuarded(context, () => PatientFilesRepository().delete(file), success: 'Arquivo removido.');
 }
 
-/// Formulário para anexar um boleto/documento à pasta do paciente.
+/// Formulário para anexar um boleto/documento à pasta do cliente.
 /// Se [charge] vier preenchida, o arquivo já fica ligado a ela.
 class UploadPatientFileSheet extends StatefulWidget {
   const UploadPatientFileSheet({
@@ -76,7 +76,7 @@ class UploadPatientFileSheet extends StatefulWidget {
   final String patientId;
   final Charge? charge;
 
-  /// Cobranças do paciente para escolher a qual o boleto pertence (opcional).
+  /// Cobranças do cliente para escolher a qual o boleto pertence (opcional).
   final List<Charge> charges;
 
   @override
@@ -135,7 +135,7 @@ class _UploadPatientFileSheetState extends State<UploadPatientFileSheet> {
         chargeId: _kind == 'boleto' ? _chargeId : null,
         dueDate: _kind == 'boleto' ? _due : null,
       ),
-      success: 'Arquivo anexado. O paciente já pode ver no app.',
+      success: 'Arquivo anexado. O cliente já pode ver no app.',
     );
     if (!mounted) return;
     setState(() => _saving = false);
@@ -208,7 +208,7 @@ class _UploadPatientFileSheetState extends State<UploadPatientFileSheet> {
                   if (d != null) setState(() => _due = d);
                 },
               ),
-            const Text('O paciente vê e baixa este arquivo na área dele do app.', style: TextStyle(fontSize: 12)),
+            const Text('O cliente vê e baixa este arquivo na área dele do app.', style: TextStyle(fontSize: 12)),
           ],
         ),
       );

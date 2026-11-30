@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/formatters.dart' as f;
 import '../../shared/models/models.dart';
 
-/// Regras dos avisos do paciente, usadas no Início, em Consultas e no alerta
+/// Regras dos avisos do cliente, usadas no Início, em Consultas e no alerta
 /// que aparece 1 hora antes da consulta.
 
 /// Intervalo do retorno de prevenção, contado a partir da última consulta.
@@ -183,7 +183,7 @@ class _AppointmentAlertWatcherState extends State<AppointmentAlertWatcher> {
           const Icon(Icons.alarm, color: Colors.white),
           const SizedBox(width: 12),
           Expanded(
-            child: Text('Lembrete: sua consulta começa ${minutesUntil(a.startsAt)}, '
+            child: Text('Lembrete: seu atendimento começa ${minutesUntil(a.startsAt)}, '
                 'às ${f.time(a.startsAt)}.'),
           ),
         ]),

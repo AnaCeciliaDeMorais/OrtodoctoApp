@@ -7,7 +7,7 @@ import '../../shared/models/models.dart';
 import '../schedule/schedule_repository.dart';
 import 'client_reminders.dart';
 
-/// Quantos dias à frente mostrar os dias de atendimento da clínica.
+/// Quantos dias à frente mostrar os dias de atendimento da empresa.
 const _clinicDaysAhead = 60;
 
 class _Data {
@@ -16,8 +16,8 @@ class _Data {
   final List<ClinicDay> clinicDays;
 }
 
-/// Consultas do cliente (RN.9). Agendar é feito pela clínica (RN.11).
-/// Mostra também o retorno de prevenção e os dias de atendimento da clínica.
+/// Consultas do cliente (RN.9). Agendar é feito pela empresa (RN.11).
+/// Mostra também o retorno de prevenção e os dias de atendimento da empresa.
 class ClientAppointmentsPage extends StatelessWidget {
   const ClientAppointmentsPage({super.key});
 
@@ -42,7 +42,7 @@ class ClientAppointmentsPage extends StatelessWidget {
     String companyName(String id) => companies.where((c) => c.id == id).firstOrNull?.name ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Minhas consultas')),
+      appBar: AppBar(title: const Text('Meus atendimentos')),
       body: ContentWidth(
         child: AsyncLoader<_Data>(
           load: () => _load(companies),
@@ -71,15 +71,15 @@ class ClientAppointmentsPage extends StatelessWidget {
               final String title;
               final String subtitle;
               if (p.scheduled) {
-                title = 'Retorno de prevenção: consulta já marcada';
-                subtitle = 'Última consulta em ${f.date(p.lastVisit)}.';
+                title = 'Retorno periódico: atendimento já marcado';
+                subtitle = 'Último atendimento em ${f.date(p.lastVisit)}.';
               } else if (p.isDue) {
-                title = 'Hora do seu retorno de prevenção';
-                subtitle = 'Venceu em ${f.date(p.dueDate)} (6 meses após a consulta de '
-                    '${f.date(p.lastVisit)}). Fale com a clínica para agendar.';
+                title = 'Hora do seu retorno periódico';
+                subtitle = 'Venceu em ${f.date(p.dueDate)} (6 meses após o atendimento de '
+                    '${f.date(p.lastVisit)}). Fale com a empresa para agendar.';
               } else {
-                title = 'Retorno de prevenção em ${f.date(p.dueDate)}';
-                subtitle = 'Faltam ${p.daysLeft} dia(s). Contado 6 meses após a consulta de '
+                title = 'Retorno periódico em ${f.date(p.dueDate)}';
+                subtitle = 'Faltam ${p.daysLeft} dia(s). Contado 6 meses após o atendimento de '
                     '${f.date(p.lastVisit)}.';
               }
               return NoticeCard(
@@ -93,20 +93,20 @@ class ClientAppointmentsPage extends StatelessWidget {
 
             final pc = preventionCard();
             return ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-              if (pc != null) ...[const SectionTitle('Prevenção'), pc],
+              if (pc != null) ...[const SectionTitle('Retorno periódico'), pc],
               const SectionTitle('Próximas'),
               if (upcoming.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('Nenhuma consulta marcada. Para agendar, fale com a clínica.'),
+                  child: Text('Nenhum atendimento marcado. Para agendar, fale com a empresa.'),
                 )
               else
                 ...upcoming.map(tile),
-              const SectionTitle('Dias de atendimento da clínica'),
+              const SectionTitle('Dias de atendimento da empresa'),
               if (d.clinicDays.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('A clínica ainda não registrou os próximos dias de atendimento.'),
+                  child: Text('A empresa ainda não registrou os próximos dias de atendimento.'),
                 )
               else
                 for (final c in d.clinicDays)

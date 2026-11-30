@@ -99,7 +99,7 @@ class _ProductsPageState extends State<ProductsPage> {
                     child: EmptyState(
                       icon: Icons.storefront_outlined,
                       message: all.isEmpty
-                          ? (manager ? 'Cadastre os produtos e tratamentos da empresa.' : 'Nenhum produto disponível.')
+                          ? (manager ? 'Cadastre os produtos e serviços da empresa.' : 'Nenhum produto disponível.')
                           : 'Nenhum produto neste filtro.',
                     ),
                   )

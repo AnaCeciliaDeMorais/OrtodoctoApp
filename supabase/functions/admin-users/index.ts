@@ -169,7 +169,7 @@ async function createClientAccess(req: Request, body: Body) {
 
   const existing = await emailInUse(email);
   if (existing) {
-    // Mesmo cliente em outra empresa (ou responsável por mais de um paciente).
+    // Mesmo cliente em outra empresa (ou responsável por mais de um cliente).
     if (existing.role !== "client") {
       throw new HttpError("Este e-mail pertence a um funcionário ou gestor.");
     }
