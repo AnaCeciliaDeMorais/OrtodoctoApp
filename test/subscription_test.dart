@@ -3,10 +3,10 @@ import 'package:ortodoctor/features/billing/billing_repository.dart';
 
 void main() {
   test('preço: primeira clínica + clínicas a mais', () {
-    expect(Prices.of(false, 1), 115);
-    expect(Prices.of(false, 3), 115 + 2 * 79);
-    expect(Prices.of(true, 0), 1150);
-    expect(Prices.of(true, 2), 1150 + 790);
+    expect(Prices.of(false, 1), 60);
+    expect(Prices.of(false, 3), 60 + 2 * 25);
+    expect(Prices.of(true, 0), 600);
+    expect(Prices.of(true, 2), 600 + 250);
   });
 
   test('lê a situação da assinatura', () {

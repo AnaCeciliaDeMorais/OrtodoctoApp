@@ -36,8 +36,8 @@ export type Cycle = "monthly" | "yearly";
 /** Valor da assinatura: 1ª clínica + clínicas a mais do mesmo gestor. */
 export function priceFor(cycle: Cycle, companies: number): number {
   const n = (k: string, d: number) => Number(Deno.env.get(k) ?? d);
-  const first = cycle === "yearly" ? n("PRICE_YEARLY", 1150) : n("PRICE_MONTHLY", 115);
-  const extra = cycle === "yearly" ? n("PRICE_YEARLY_EXTRA", 790) : n("PRICE_MONTHLY_EXTRA", 79);
+  const first = cycle === "yearly" ? n("PRICE_YEARLY", 600) : n("PRICE_MONTHLY", 60);
+  const extra = cycle === "yearly" ? n("PRICE_YEARLY_EXTRA", 250) : n("PRICE_MONTHLY_EXTRA", 25);
   return first + extra * Math.max(0, companies - 1);
 }
 
