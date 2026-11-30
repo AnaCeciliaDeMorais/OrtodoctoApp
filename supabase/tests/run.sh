@@ -20,3 +20,4 @@ $P -d ortotest -f ../migrations/20261130000001_etiquetas_de_agendamento.sql
 $P -d ortotest -f ../migrations/20261201000000_assinatura.sql
 $P -d ortotest -f test_assinatura.sql
 $P -d ortotest -f ../migrations/20261201000000_assinatura.sql
+$P -d ortotest -f test_conta_revisao.sql

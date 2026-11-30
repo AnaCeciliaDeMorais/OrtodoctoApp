@@ -4,6 +4,8 @@ import '../../app/session.dart';
 import '../../core/formatters.dart' as f;
 import '../../core/supabase.dart';
 import '../../core/widgets/common.dart';
+import '../account/delete_account_page.dart';
+import '../account/legal_links.dart';
 import '../auth/new_password_page.dart';
 
 /// Meus dados do cliente. O paciente só altera o telefone e a senha;
@@ -92,6 +94,8 @@ class _ClientDataPageState extends State<ClientDataPage> {
               await session.signOut();
             },
           ),
+          const PrivacyPolicyTile(dense: true),
+          const DeleteAccountTile(),
           const Divider(height: 32),
           if (session.myPatients.isEmpty)
             const Text('Nenhum cadastro encontrado.')

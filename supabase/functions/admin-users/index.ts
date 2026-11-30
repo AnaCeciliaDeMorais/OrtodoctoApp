@@ -6,6 +6,7 @@
 //   delete_staff          chefe exclui funcionário (RN.6)
 //   create_client_access  chefe ou funcionário cria o login do cliente e liga à ficha
 //   remove_client_access  tira o acesso do cliente
+//   delete_my_account     a própria pessoa exclui a conta (exigência do Google e da Apple)
 //
 // Deploy: supabase functions deploy admin-users --no-verify-jwt
 //   (o login é conferido aqui dentro; register_owner é chamado sem login)
@@ -21,6 +22,7 @@ import {
   requireUser,
   userClient,
 } from "../_shared/http.ts";
+import { asaas } from "../_shared/asaas.ts";
 
 type Body = Record<string, unknown>;
 
@@ -39,6 +41,8 @@ Deno.serve(async (req) => {
         return await createClientAccess(req, body);
       case "remove_client_access":
         return await removeClientAccess(req, body);
+      case "delete_my_account":
+        return await deleteMyAccount(req, body);
       default:
         throw new HttpError("Ação inválida.");
     }
@@ -219,4 +223,137 @@ async function removeClientAccess(req: Request, body: Body) {
     if (delError) console.error("remove_client_access deleteUser", delError);
   }
   return json({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
+// Excluir a própria conta
+//   paciente     : desliga o login das fichas e apaga o login. A ficha clínica
+//                  continua com a clínica (ela é a responsável pelos dados).
+//   funcionário  : apaga o login. Se ele tem lançamentos no caixa (que a clínica
+//                  precisa guardar), o login é bloqueado e os dados pessoais
+//                  (nome, e-mail, telefone) são apagados do perfil.
+//   gestor       : cancela a assinatura e apaga TUDO: empresas, fichas, agenda,
+//                  caixa, arquivos, funcionários e logins de pacientes que só
+//                  existiam nessas empresas.
+// O app pede para digitar EXCLUIR antes de chamar.
+// ---------------------------------------------------------------------------
+
+async function deleteMyAccount(req: Request, body: Body) {
+  if (String(body.confirm ?? "").trim().toUpperCase() !== "EXCLUIR") {
+    throw new HttpError("Digite EXCLUIR para confirmar.");
+  }
+  const user = await requireUser(userClient(req));
+  const { data: profile, error } = await admin
+    .from("profiles").select("id, role").eq("id", user.id).maybeSingle();
+  if (error) throw error;
+  const role = profile?.role ?? user.app_metadata?.role;
+
+  if (role === "owner") await deleteOwnerData(user.id);
+  else if (role === "staff") {
+    const { count } = await admin
+      .from("cash_entries").select("id", { count: "exact", head: true }).eq("staff_id", user.id);
+    if ((count ?? 0) > 0) {
+      await anonymizeAndBlock(user.id);
+      return json({ ok: true });
+    }
+  } else {
+    const { error: e } = await admin.from("patients").update({ user_id: null }).eq("user_id", user.id);
+    if (e) throw e;
+  }
+
+  const { error: delError } = await admin.auth.admin.deleteUser(user.id);
+  if (delError) throw new HttpError(delError.message);
+  return json({ ok: true });
+}
+
+/** Funcionário com histórico no caixa: some o dado pessoal, fica só o registro. */
+async function anonymizeAndBlock(userId: string) {
+  const { error } = await admin.from("profiles").update({
+    full_name: "Conta excluída",
+    email: null,
+    phone: null,
+    active: false,
+  }).eq("id", userId);
+  if (error) throw error;
+  const { error: authErr } = await admin.auth.admin.updateUserById(userId, {
+    email: `excluido-${userId}@conta-excluida.invalid`,
+    email_confirm: true,
+    user_metadata: { full_name: "Conta excluída" },
+    ban_duration: "876000h",
+  });
+  if (authErr) throw new HttpError(authErr.message);
+}
+
+async function deleteOwnerData(ownerId: string) {
+  // 1) Assinatura no Asaas (se houver) — não deixa cobrança rodando.
+  const { data: sub } = await admin
+    .from("subscriptions").select("provider_sub_id").eq("owner_id", ownerId).maybeSingle();
+  if (sub?.provider_sub_id) {
+    try {
+      await asaas("DELETE", `/subscriptions/${sub.provider_sub_id}`);
+    } catch (e) {
+      console.error("delete_my_account: cancelar assinatura", e);
+      throw new HttpError(
+        "Não foi possível cancelar a assinatura agora. Tente de novo em alguns minutos.",
+        502,
+      );
+    }
+  }
+
+  const { data: companies, error } = await admin.from("companies").select("id").eq("owner_id", ownerId);
+  if (error) throw error;
+  const companyIds = (companies ?? []).map((c) => c.id as string);
+  if (companyIds.length === 0) return;
+
+  // 2) Quem será apagado junto: funcionários e logins de pacientes dessas empresas.
+  const { data: staff } = await admin
+    .from("profiles").select("id").eq("role", "staff").in("company_id", companyIds);
+  const { data: patients } = await admin
+    .from("patients").select("user_id").in("company_id", companyIds).not("user_id", "is", null);
+  const clientIds = [...new Set((patients ?? []).map((p) => p.user_id as string))];
+
+  // 3) Arquivos (imagens de produtos e pasta dos pacientes).
+  for (const id of companyIds) {
+    await removeFolder("products", id);
+    await removeFolder("patient-files", id);
+  }
+
+  // 4) Empresas: o banco apaga em cascata fichas, agenda, cobranças, caixa etc.
+  const { error: delCompanies } = await admin.from("companies").delete().in("id", companyIds);
+  if (delCompanies) throw delCompanies;
+
+  // 5) Logins que ficaram sem uso.
+  for (const s of staff ?? []) {
+    const { error: e } = await admin.auth.admin.deleteUser(s.id as string);
+    if (e) console.error("delete_my_account: funcionário", s.id, e);
+  }
+  for (const id of clientIds) {
+    const { count } = await admin
+      .from("patients").select("id", { count: "exact", head: true }).eq("user_id", id);
+    if ((count ?? 0) > 0) continue; // paciente também é de outra clínica
+    const { error: e } = await admin.auth.admin.deleteUser(id);
+    if (e) console.error("delete_my_account: paciente", id, e);
+  }
+}
+
+/** Apaga todos os arquivos de uma pasta (e subpastas) de um bucket. */
+async function removeFolder(bucket: string, prefix: string) {
+  const files: string[] = [];
+  const walk = async (path: string) => {
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await admin.storage.from(bucket).list(path, { limit: 1000, offset });
+      if (error) throw error;
+      for (const item of data ?? []) {
+        const full = `${path}/${item.name}`;
+        if (item.id) files.push(full);
+        else await walk(full); // pasta
+      }
+      if (!data || data.length < 1000) break;
+    }
+  };
+  await walk(prefix);
+  for (let i = 0; i < files.length; i += 100) {
+    const { error } = await admin.storage.from(bucket).remove(files.slice(i, i + 100));
+    if (error) throw error;
+  }
 }

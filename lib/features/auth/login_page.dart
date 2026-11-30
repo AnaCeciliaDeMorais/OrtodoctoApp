@@ -7,6 +7,7 @@ import '../../core/supabase.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/common.dart';
 import 'owner_signup_page.dart';
+import '../account/legal_links.dart';
 import '../billing/subscription_page.dart' show billingUiAvailable;
 
 class LoginPage extends StatefulWidget {
@@ -185,6 +186,11 @@ class _LoginPageState extends State<LoginPage> {
                       onPressed: () => Navigator.push(context,
                           MaterialPageRoute(builder: (_) => const OwnerSignupPage())),
                     ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => openPrivacyPolicy(context),
+                    child: const Text('Política de privacidade'),
+                  ),
                 ]),
               ),
             ),

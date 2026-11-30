@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/session.dart';
 import '../../core/theme.dart';
+import '../account/legal_links.dart';
 import '../approvals/approvals_page.dart';
 import '../billing/subscribers_page.dart';
 import '../billing/subscription_page.dart';
@@ -51,11 +52,11 @@ class MorePage extends StatelessWidget {
       if (session.isClient) ...[
         _item(Icons.forum_outlined, 'Tirar dúvidas', 'Pergunte à clínica',
             () => open(const QuestionsPage())),
-        _item(Icons.badge_outlined, 'Meus dados', 'Telefone, senha e sair',
+        _item(Icons.badge_outlined, 'Meus dados', 'Telefone, senha, sair e excluir conta',
             () => open(const ClientDataPage())),
       ],
       if (session.isManager)
-        _item(Icons.person_outline, 'Meu perfil', 'Nome, senha e sair',
+        _item(Icons.person_outline, 'Meu perfil', 'Nome, senha, sair e excluir conta',
             () => open(const ProfilePage())),
     ];
 
@@ -69,6 +70,8 @@ class MorePage extends StatelessWidget {
         ),
         const Divider(),
         ...items,
+        const Divider(),
+        const PrivacyPolicyTile(),
       ]),
     );
   }

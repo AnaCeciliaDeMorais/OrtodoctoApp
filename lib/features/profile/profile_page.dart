@@ -5,9 +5,11 @@ import '../../core/formatters.dart' as f;
 import '../../core/supabase.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/common.dart';
+import '../account/delete_account_page.dart';
+import '../account/legal_links.dart';
 import '../auth/new_password_page.dart';
 
-/// Perfil da equipe (RF.15): nome, telefone, senha e sair.
+/// Perfil da equipe (RF.15): nome, telefone, senha, sair e excluir a conta.
 /// Vale para o gestor (chefe) e para o funcionário; o paciente usa "Meus dados".
 /// O tema fica no ícone do canto superior direito de "Mais".
 class ProfilePage extends StatefulWidget {
@@ -110,6 +112,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 await session.signOut();
               },
             ),
+            const Divider(height: 32),
+            const PrivacyPolicyTile(dense: true),
+            const DeleteAccountTile(),
           ]),
         ),
       ),
