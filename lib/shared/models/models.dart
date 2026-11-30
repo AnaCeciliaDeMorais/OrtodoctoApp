@@ -212,7 +212,25 @@ enum AppointmentStatus {
       .firstWhere((s) => s.name == v, orElse: () => AppointmentStatus.scheduled);
 }
 
+/// Etiquetas padrão: usadas se a empresa ainda não tiver a lista no banco.
 const appointmentLabels = ['Consulta', 'Avaliação', 'Manutenção', 'Retorno', 'Urgência', 'Procedimento'];
+
+/// Etiqueta de agendamento da empresa (gerenciada pelo chefe).
+class AppointmentLabel {
+  AppointmentLabel({required this.id, required this.companyId, required this.name, this.position = 0});
+
+  final String id;
+  final String companyId;
+  final String name;
+  final int position;
+
+  factory AppointmentLabel.fromMap(Map<String, dynamic> m) => AppointmentLabel(
+        id: m['id'] as String,
+        companyId: m['company_id'] as String,
+        name: m['name'] as String,
+        position: (m['position'] as int?) ?? 0,
+      );
+}
 
 class Appointment {
   Appointment({

@@ -9,6 +9,7 @@ import '../companies/companies_page.dart';
 import '../profile/profile_page.dart';
 import '../questions/questions_page.dart';
 import '../reports/reports_page.dart';
+import '../schedule/labels_page.dart';
 
 class MorePage extends StatelessWidget {
   const MorePage({super.key});
@@ -29,6 +30,8 @@ class MorePage extends StatelessWidget {
             () => open(const CompaniesPage())),
         _item(Icons.event_available_outlined, 'Dias de atendimento', 'Quando a agenda fica aberta',
             () => open(const ClinicDaysPage())),
+        _item(Icons.label_outline, 'Etiquetas de agendamento', 'Adicionar, renomear e excluir',
+            () => open(const LabelsPage())),
       ],
       if (session.isManager)
         _item(Icons.forum_outlined, 'Dúvidas dos clientes', 'Responder perguntas',
