@@ -1,11 +1,11 @@
 {
-    "name": "Ortodoctor",
-    "short_name": "Ortodoctor",
+    "name": "Multi Enterprise",
+    "short_name": "Multi Enterprise",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0E7C86",
+    "background_color": "#FFFFFF",
     "theme_color": "#0E7C86",
-    "description": "Ortodoctor — agenda, caixa, clientes e produtos para clínicas.",
+    "description": "Multi Enterprise — agenda, caixa, clientes e produtos para clínicas.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
