@@ -107,7 +107,7 @@ async function checkout(
   if (doc.length !== 11 && doc.length !== 14) throw new HttpError("Informe um CPF ou CNPJ válido.");
 
   const sub = await loadSub(owner.id);
-  if (sub.status === "free") throw new HttpError("Sua conta tem acesso liberado pela Ortodoctor.");
+  if (sub.status === "free") throw new HttpError("Sua conta tem acesso liberado pela Multi Enterprise.");
 
   // Mesma assinatura ativa: só devolve a fatura em aberto.
   if (sub.provider_sub_id && sub.cycle === cycle && sub.status !== "canceled") {
@@ -151,7 +151,7 @@ async function checkout(
     value,
     nextDueDate,
     cycle: cycle === "yearly" ? "YEARLY" : "MONTHLY",
-    description: "Assinatura Ortodoctor",
+    description: "Assinatura Multi Enterprise",
     externalReference: owner.id,
   });
   const invoiceUrl = await firstOpenInvoice(created.id);

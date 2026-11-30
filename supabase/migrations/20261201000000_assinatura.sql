@@ -5,7 +5,7 @@
 -- pacientes continuam vendo os próprios dados mesmo com a assinatura vencida.
 -- O pagamento é feito no site, pelo Asaas (Edge Function "billing"); o Asaas
 -- avisa cada pagamento na Edge Function "billing-webhook", que libera o acesso.
--- A dona do Ortodoctor (tabela platform_admins) vê todas as clínicas e pode
+-- A dona da Multi Enterprise (tabela platform_admins) vê todas as clínicas e pode
 -- liberar acesso por cortesia ou até uma data.
 -- Rodar uma vez no SQL Editor do Supabase (pode rodar de novo sem problema).
 -- =============================================================================
@@ -51,7 +51,7 @@ create table if not exists public.subscription_payments (
 create index if not exists subscription_payments_owner_idx
   on public.subscription_payments (owner_id, due_date desc);
 
--- Quem administra a plataforma (a dona do Ortodoctor). Incluir pelo SQL Editor:
+-- Quem administra a plataforma (a dona da Multi Enterprise). Incluir pelo SQL Editor:
 --   insert into platform_admins (user_id)
 --   select id from auth.users where email = 'seu-email@exemplo.com';
 create table if not exists public.platform_admins (
@@ -222,7 +222,7 @@ returns table (
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_platform_admin() then
-    raise exception 'Somente a administração do Ortodoctor.';
+    raise exception 'Somente a administração da Multi Enterprise.';
   end if;
   return query
     select p.id, p.full_name, p.email, p.phone,
@@ -245,7 +245,7 @@ returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_platform_admin() then
-    raise exception 'Somente a administração do Ortodoctor.';
+    raise exception 'Somente a administração da Multi Enterprise.';
   end if;
   update subscriptions s
      set status = case
