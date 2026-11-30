@@ -6,8 +6,8 @@ import '../../core/functions.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/common.dart';
 
-/// Cadastro do chefe (Staff Alfa — RF.17). Exige o código de cadastro definido
-/// no servidor, para que só quem a Multi Enterprise autorizar crie contas de gestor.
+/// Cadastro do chefe (Staff Alfa — RF.17). A conta nasce com 14 dias de teste
+/// grátis; depois disso o gestor assina o app (tela Mais > Assinatura, na web).
 class OwnerSignupPage extends StatefulWidget {
   const OwnerSignupPage({super.key});
 
@@ -22,7 +22,6 @@ class _OwnerSignupPageState extends State<OwnerSignupPage> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
-  final _code = TextEditingController();
   bool _saving = false;
   String? _error;
 
@@ -39,7 +38,6 @@ class _OwnerSignupPageState extends State<OwnerSignupPage> {
         'email': _email.text.trim(),
         'phone': _phone.text.trim(),
         'password': _password.text,
-        'signup_code': _code.text.trim(),
       });
       if (!mounted) return;
       await SessionScope.read(context).signIn(_email.text, _password.text, ownerArea: true);
@@ -95,14 +93,11 @@ class _OwnerSignupPageState extends State<OwnerSignupPage> {
               decoration: const InputDecoration(labelText: 'Confirmar senha'),
               validator: (v) => v != _password.text ? 'As senhas não conferem' : null,
             ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _code,
-              decoration: const InputDecoration(
-                labelText: 'Código de cadastro',
-                helperText: 'Fornecido pela administração da Multi Enterprise',
-              ),
-              validator: Validators.required,
+            const SizedBox(height: 16),
+            Text(
+              'Você tem 14 dias grátis para testar, sem cartão. Depois, a assinatura custa '
+              'R\$ 60 por mês pela primeira clínica e R\$ 25 por clínica a mais.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),

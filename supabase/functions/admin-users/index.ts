@@ -1,13 +1,12 @@
 // Cria e remove logins (o app não tem a chave de serviço, por isso passa por aqui).
 //
 // Ações (corpo JSON, campo "action"):
-//   register_owner        cadastro de chefe (RF.17); exige o segredo OWNER_SIGNUP_CODE
+//   register_owner        cadastro de chefe (RF.17); a conta nasce com 14 dias de teste
 //   create_staff          chefe cria funcionário numa empresa dele (RF.2)
 //   delete_staff          chefe exclui funcionário (RN.6)
 //   create_client_access  chefe ou funcionário cria o login do cliente e liga à ficha
 //   remove_client_access  tira o acesso do cliente
 //
-// Segredos: OWNER_SIGNUP_CODE (código para criar conta de gestor).
 // Deploy: supabase functions deploy admin-users --no-verify-jwt
 //   (o login é conferido aqui dentro; register_owner é chamado sem login)
 
@@ -71,11 +70,8 @@ function authError(error: { message?: string; code?: string }): never {
 }
 
 async function registerOwner(body: Body) {
-  const expected = Deno.env.get("OWNER_SIGNUP_CODE");
-  if (!expected) throw new HttpError("Cadastro de gestor desativado.", 403);
-  if (String(body.signup_code ?? "").trim() !== expected) {
-    throw new HttpError("Código de cadastro inválido.", 403);
-  }
+  // Cadastro aberto: o teste grátis é criado pelo banco (create_owner_trial) e,
+  // depois dele, a equipe só usa o app com a assinatura em dia.
   const email = checkEmail(body.email);
   const password = checkPassword(body.password);
   const fullName = text(body.full_name);
