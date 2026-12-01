@@ -22,6 +22,17 @@ class AppConfig {
     defaultValue: 'sb_publishable_SPk3UulW9DU208LxoQBH0w_YIM2Zp0p',
   );
 
+  /// Endereço do site (onde ficam a política de privacidade e a página de
+  /// exclusão de conta). Troque aqui quando o site tiver o domínio próprio,
+  /// ou informe na hora de gerar: --dart-define=SITE_URL=https://seu-site.com.br
+  static const siteUrl = String.fromEnvironment(
+    'SITE_URL',
+    defaultValue: 'https://anaceciliademorais.github.io/OrtodoctoApp',
+  );
+
+  static Uri get privacyUrl => Uri.parse('$siteUrl/privacidade.html');
+  static Uri get deleteAccountUrl => Uri.parse('$siteUrl/excluir-conta.html');
+
   static bool get isConfigured => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
 
   /// Para onde o link de "esqueci minha senha" leva.
